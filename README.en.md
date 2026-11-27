@@ -7,6 +7,9 @@ subtracts Taiwan's labour insurance, employment insurance, National Health Insur
 and turns the take-home pay into a per-second rate that ticks up while you work. It also counts down to payday and the
 weekend, handles leave deductions, tracks savings goals, and reminds you to get up and move.
 
+> 🌐 **Try it and download: <https://paytick.shyetech.com/>**
+> See a live demo, download offline packages for Windows, macOS and Linux, or build your config file right in the browser.
+
 > The on-screen interface is in Traditional Chinese. See the [glossary](#on-screen-glossary) below for what each label means.
 
 ```
