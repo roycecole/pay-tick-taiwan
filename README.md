@@ -1,5 +1,7 @@
 # PayTick 薪秒跳
 
+[![最新版本](https://img.shields.io/github/v/release/roycecole/pay-tick-taiwan?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/roycecole/pay-tick-taiwan/releases/latest)
+
 **繁體中文** · [English](README.en.md) · 🌐 [網站](https://paytick.shyetech.com/) · 🛠️ [線上設定檔產生器](https://paytick.shyetech.com/config.html)
 
 在終端機即時顯示「上班到現在賺了多少錢」。依台灣勞保、就保、健保、勞退自提扣除後的實質月薪，換算成每秒薪水，
