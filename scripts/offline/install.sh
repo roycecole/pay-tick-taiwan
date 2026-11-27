@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PayTick 離線安裝（macOS／Linux）：只用同資料夾 wheelhouse/ 裡的檔案，完全不連網。
-#   ./install.sh                       # 安裝到這個資料夾的 venv/
-#   PYTHON=python3.12 ./install.sh     # 指定要用哪個 Python（3.11 以上）
+#   bash install.sh                       # 安裝到這個資料夾的 venv/
+#   PYTHON=python3.12 bash install.sh     # 指定要用哪個 Python（3.11 以上）
+# 用 bash 執行：有些解壓縮工具不會保留「可執行」權限，直接 ./install.sh 會出現 Permission denied。
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"

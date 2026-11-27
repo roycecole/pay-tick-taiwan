@@ -73,7 +73,7 @@
 
 解壓縮後：
 - **Windows**：按兩下 `install.bat`，完成後執行同資料夾的 `paytick.bat`。
-- **macOS／Linux**：在終端機進到資料夾，執行 `./install.sh`，之後用 `./paytick` 啟動。
+- **macOS／Linux**：在終端機進到資料夾，執行 `bash install.sh`，之後用 `./paytick` 啟動。
 
 **B. 從原始碼安裝**
 

@@ -12,7 +12,7 @@ Windows
      （建議在 Windows Terminal 執行 / Windows Terminal recommended）
 
 macOS / Linux
-  1. ./install.sh
+  1. bash install.sh
   2. ./paytick
 
 第一次執行會以問答方式建立設定檔；也可以參考 config.example.toml。

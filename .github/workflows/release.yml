@@ -59,7 +59,7 @@ jobs:
         run: |
           python -m zipfile -e paytick-${{ matrix.target }}.zip .
           cd paytick-*-${{ matrix.target }}
-          PYTHON=python ./install.sh
+          PYTHON=python bash install.sh   # 跟說明一樣用 bash 執行（解壓縮不一定保留執行權限）
           ./paytick -c config.example.toml --at "2026-11-27 14:30:00" --once
 
   release:

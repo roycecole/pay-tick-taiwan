@@ -63,9 +63,16 @@ for target in "${targets[@]}"; do
   cp "$WHEEL" "$stage/wheelhouse/"
 
   # 2. 每個 Python 版本各下載一次相依套件（只要現成的 wheel，對方不需要編譯器）
+  #
+  # 注意：pip 判斷「只有某個系統才需要」的相依套件（例如 typer 在 Windows 才需要 colorama）時，
+  # 看的是「執行 pip 的這台電腦」，不是 --platform 指定的目標。在 Mac／Linux 打包 Windows 版時
+  # 就會漏掉，所以這些套件要另外列出來一起下載。
+  extra=()
+  [[ "$target" == windows-* ]] && extra=(colorama)
+  # ${extra[@]+"${extra[@]}"}：陣列是空的時候展開成什麼都沒有（macOS 內建的 bash 3.2 搭配 set -u 會把空陣列當成錯誤）
   got=()
   for v in $PYVERS; do
-    if "$PY" -m pip download "$WHEEL" --quiet --dest "$stage/wheelhouse" \
+    if "$PY" -m pip download "$WHEEL" ${extra[@]+"${extra[@]}"} --quiet --dest "$stage/wheelhouse" \
          --only-binary=:all: --platform "$tag" --python-version "$v"; then
       got+=("$v")
     else

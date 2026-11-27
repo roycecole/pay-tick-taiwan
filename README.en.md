@@ -77,7 +77,7 @@ Download the zip for your computer from the [Releases](https://github.com/roycec
 
 Unzip it, then:
 - **Windows**: double-click `install.bat`. When it finishes, run `paytick.bat` in the same folder.
-- **macOS/Linux**: open a terminal in the folder, run `./install.sh`, then start it with `./paytick`.
+- **macOS/Linux**: open a terminal in the folder, run `bash install.sh`, then start it with `./paytick`.
 
 **B. From source**
 
