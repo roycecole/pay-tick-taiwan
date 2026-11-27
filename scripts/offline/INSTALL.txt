@@ -1,0 +1,21 @@
+PayTick 薪秒跳 — 離線安裝 / Offline install
+==========================================
+
+這個資料夾已經包含 PayTick 與所有相依套件，安裝時不需要網路。
+This folder contains PayTick and all its dependencies. No internet is needed.
+
+需要 / Requires: Python 3.11+（支援的版本見 PYTHON_VERSIONS.txt / see PYTHON_VERSIONS.txt）
+
+Windows
+  1. 按兩下 install.bat / Double-click install.bat
+  2. 執行 / Run:  paytick.bat
+     （建議在 Windows Terminal 執行 / Windows Terminal recommended）
+
+macOS / Linux
+  1. ./install.sh
+  2. ./paytick
+
+第一次執行會以問答方式建立設定檔；也可以參考 config.example.toml。
+On first run PayTick asks a few questions and saves a config file; see config.example.toml.
+
+更多說明 / Docs: README.md（專案首頁 / project home page）

@@ -1,0 +1,46 @@
+# 介紹網站：main 有變動時，重新產生終端機截圖並部署 site/ 到 GitHub Pages。
+# 第一次使用：到 GitHub 專案的 Settings → Pages → Build and deployment → Source 選「GitHub Actions」。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "paytick/**"
+      - "scripts/site/**"
+      - "config.example.toml"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Regenerate terminal screenshots and copy the example config
+        run: python scripts/site/screenshots.py
+      - name: Stamp the service worker with this commit (new deploys refresh the offline cache)
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/" site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

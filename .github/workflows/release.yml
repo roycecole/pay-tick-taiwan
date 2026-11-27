@@ -1,0 +1,77 @@
+# 推送版本標籤（例如 git tag v0.1.0 && git push --tags）時：
+#   1. 打包四種系統的離線安裝包
+#   2. 在真的 Windows／macOS／Linux 上「不連網」安裝並執行一次
+#   3. 都通過才建立 GitHub Release，附上 zip
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:  # 也可以在 Actions 頁面手動執行（只打包與測試，不發布）
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: scripts/offline/pack.sh all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-packs
+          path: dist/offline/*.zip
+
+  smoke:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: windows-amd64 }
+          - { os: macos-latest, target: macos-arm64 }
+          - { os: ubuntu-latest, target: linux-x86_64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-packs
+      - name: Install offline and run (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          PIP_INDEX_URL: http://127.0.0.1:9/simple  # 故意指向不存在的位址：證明安裝不需要網路
+        run: |
+          Expand-Archive paytick-${{ matrix.target }}.zip -DestinationPath .
+          Set-Location (Get-ChildItem -Directory paytick-*-${{ matrix.target }})
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\paytick.bat -c config.example.toml --at "2026-11-27 14:30:00" --once
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Install offline and run (macOS / Linux)
+        if: runner.os != 'Windows'
+        env:
+          PIP_INDEX_URL: http://127.0.0.1:9/simple
+        run: |
+          python -m zipfile -e paytick-${{ matrix.target }}.zip .
+          cd paytick-*-${{ matrix.target }}
+          PYTHON=python ./install.sh
+          ./paytick -c config.example.toml --at "2026-11-27 14:30:00" --once
+
+  release:
+    needs: smoke
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-packs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77 起支援 SPDX 授權寫法（license = "MIT"）
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paytick"
+version = "0.1.0"
+description = "PayTick 薪秒跳：依上下班時間與台灣勞健保扣除後的實質薪資，即時顯示上班賺到的錢"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["typer>=0.12", "rich>=13", "tzdata"]
+keywords = ["salary", "taiwan", "cli", "terminal", "labor-insurance", "勞健保", "薪資"]
+classifiers = [
+    "Environment :: Console",
+    "Natural Language :: Chinese (Traditional)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+paytick = "paytick.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["paytick*"]
+
+[tool.setuptools.package-data]
+paytick = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,99 @@
+# PayTick 薪秒跳 設定檔範例
+# 複製為 paytick.toml（放在執行目錄）或 ~/.config/paytick/config.toml 後修改。
+# 也可直接執行 `paytick config` 以問答方式建立。
+
+[salary]
+type = "monthly"                # monthly 月薪制／hourly 時薪制（時薪制請填 hourly 與下方 [shifts]）
+monthly = 40000                 # 月薪（稅前經常性薪資，元）
+hourly = 0                      # 時薪（稅前，元；時薪制使用）
+voluntary_pension_percent = 0   # 勞退自願提繳率 0–6（%）
+nhi_dependents = 0              # 健保眷屬人數（計費最多 3 人）
+
+[employment]
+start_date = ""                 # 到職日 YYYY-MM-DD，留空代表全月在職
+
+[shifts]
+# 時薪制的每週班表（[salary] type = "hourly" 時使用）。"" = 不上班；
+# 中間有休息就寫兩段，例如 ["09:00-12:00", "13:00-18:00"]（休息不計薪）。
+mon = ""
+tue = ""
+wed = ""
+thu = ""
+fri = ""
+sat = ""
+sun = ""
+holiday_work = false            # 國定假日照班表上班（工資加倍）；false = 放假、工資照給
+rest_day = ""                   # 休息日（例如 "sun"）：這天上班算休息日加班（1.34／1.67／2.67 倍）
+# 夜班：下班比上班早，例如 fri = "22:00-06:00"（週五晚上到週六早上，算週五的班）
+
+[shift_dates]
+# 指定日期的班表，蓋過上面的每週班表；"" = 那天不上班。也可用 `paytick shift set／off／clear`。
+# "2026-12-24" = "17:00-22:00"
+
+[schedule]
+# 月薪制的上下班時間（時薪制改看上面的 [shifts]）
+start = "09:00"                 # 上班時間 HH:MM
+end = "18:00"                   # 下班時間 HH:MM（不支援跨日班）
+break_start = "12:00"           # 休息開始，不休息請留空 ""
+break_end = "13:00"             # 休息結束，不休息請留空 ""
+
+[brackets]
+# 公司實際申報的級距（元）。0 = 依月薪自動對應分級表；-1 = 不在這份工作投保（例如健保依附家人）。
+# 時薪制會自動使用勞保的部分工時級距；健保沒有部分工時級距（最低一級為最低工資）。
+labor = 0                       # 勞保投保薪資
+nhi = 0                         # 健保投保金額
+pension = 0                     # 勞退月提繳工資
+
+[payday]
+day = 5                         # 每月發薪日 1–31，當月無此日取月底
+holiday_rule = "before"        # 遇假日：before 提前 / after 順延 / none 不調整
+
+[calendar]
+# 公司自訂放假日或上班日，格式 YYYY-MM-DD；會覆蓋政府行事曆。
+extra_holidays = []
+extra_workdays = []
+
+[checkin]
+auto = true                     # 上班日開啟儀表板時自動簽到
+initial_days = 0                # 另外加計的簽到天數（到職日起的上班日會自動計入）
+
+[blocks]
+# 工作區塊：把上午、下午各切成幾段，一次只要專心完成「這一段」。
+minutes = 60                    # 每段幾分鐘（10–240），0 = 不顯示
+
+[display]
+mini = false                    # 啟動時使用迷你模式（儀表板按 m 切換）
+# 跑馬燈樣式（儀表板按 s 切換）：coin 金幣、fish 魚群、spiral 螺旋、rainbow 彩虹、
+# wave 波浪、ecg 心電圖、stars 星空、text 自訂文字
+marquee = "coin"
+marquee_text = "準時下班！"     # marquee = "text" 時捲動的文字
+easter_eggs = true              # 隨機彩蛋（吉利數字、特別時刻、隨機小語）
+
+[move]
+# 久坐提醒：連續上班幾分鐘就提醒起來動一動；午休、下班自動歸零，儀表板按空白鍵表示「我動過了」。
+enabled = true
+minutes = 50                    # 坐多久提醒一次（10–180 分鐘）
+bell = false                    # 提醒時終端機嗶一聲
+
+[treats]
+# 戰利品里程碑：把今日累積換算成「賺到了什麼」。順序不拘，會自動依價格排序。
+# icon 可留空 ""（若終端機的 emoji 對不齊）。
+enabled = true
+items = [
+  { name = "超商組合餐", price = 69, icon = "🥪" },
+  { name = "果茶手搖杯", price = 89, icon = "🧋" },
+  { name = "便當", price = 160, icon = "🍱" },
+  { name = "火鍋", price = 210, icon = "🍲" },
+  { name = "拉麵", price = 320, icon = "🍜" },
+  { name = "個人燒肉", price = 550, icon = "🍖" },
+  { name = "藏壽司", price = 1600, icon = "🍣" }
+]
+
+[goals]
+# 存錢目標：每天實領的 percent% 存進這個目標，從 since 那天開始算；saved 是 since 之前已經存的。
+# 多個目標各自獨立；儀表板顯示清單中第一個還沒達成的，按 g 看全部。
+# 也可用 `paytick goals add 名稱 金額 --percent 20` 新增、`paytick goals remove 名稱` 刪除。
+enabled = true
+items = [
+  { name = "日本旅行", amount = 50000, percent = 20, since = "2026-11-01", saved = 0, icon = "✈️" },
+]

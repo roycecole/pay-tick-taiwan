@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayTick 薪秒跳 — 上班的每一秒，都看得見薪水</title>
+  <meta name="description" content="在終端機即時顯示上班賺了多少錢：依台灣勞健保、勞退扣除後的實領，換算成每秒薪水。支援月薪與時薪、請假、加班、夜班，完全離線，免費開放原始碼。">
+  <link rel="canonical" href="https://paytick.shyetech.com/">
+  <!-- 專案網址：下載按鈕與 GitHub 連結都由這裡產生（common.js） -->
+  <meta name="repo" content="https://github.com/roycecole/pay-tick-taiwan">
+  <meta name="theme-color" content="#1e1f1c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PayTick 薪秒跳">
+  <meta property="og:title" content="PayTick 薪秒跳 — 上班的每一秒，都看得見薪水">
+  <meta property="og:description" content="依台灣勞健保扣除後的實領，在終端機即時顯示每秒賺多少。月薪、時薪、夜班、加班都能算，完全離線。">
+  <meta property="og:url" content="https://paytick.shyetech.com/">
+  <meta property="og:image" content="https://paytick.shyetech.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PayTick 薪秒跳",
+    "alternateName": "PayTick",
+    "description": "在終端機即時顯示上班賺了多少錢：依台灣勞健保、勞退扣除後的實領，換算成每秒薪水。支援月薪與時薪、請假、加班、夜班，完全離線。",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "inLanguage": ["zh-Hant", "en"],
+    "url": "https://paytick.shyetech.com/",
+    "downloadUrl": "https://github.com/roycecole/pay-tick-taiwan/releases/latest",
+    "codeRepository": "https://github.com/roycecole/pay-tick-taiwan",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "image": "https://paytick.shyetech.com/og.png",
+    "screenshot": "https://paytick.shyetech.com/img/dashboard.svg"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">💰 PayTick <span class="zh">薪秒跳</span></a>
+      <nav class="links" aria-label="主要選單 / Main">
+        <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="#screens"><span class="zh">畫面</span><span class="en">Screens</span></a>
+        <a href="#download"><span class="zh">下載</span><span class="en">Download</span></a>
+        <a href="config.html"><span class="zh">設定檔</span><span class="en">Config</span></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang" type="button" aria-label="切換語言 / Switch language">
+          <span class="zh">English</span><span class="en">中文</span>
+        </button>
+        <a class="gh" data-repo-link href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 開頭 ===== -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="zh">給台灣上班族的終端機小工具</span><span class="en">A terminal companion for working in Taiwan</span></p>
+        <h1 id="hero-title">
+          <span class="zh">上班的每一秒，<br>都看得見薪水。</span>
+          <span class="en">Watch your pay<br>tick up, every second.</span>
+        </h1>
+        <p class="lead">
+          <span class="zh">PayTick 依台灣勞保、就保、健保、勞退自提扣除後的實領，換算成每秒薪水，在終端機一毫秒一毫秒往上跳。順便告訴你離下班、放假、發薪還有多久。</span>
+          <span class="en">PayTick takes your take-home pay after Taiwan's labour, employment and health insurance and pension contributions, turns it into a per-second rate, and ticks it up millisecond by millisecond in your terminal — with countdowns to clocking off, the weekend and payday.</span>
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#download" data-os-button>
+            <span class="zh">下載</span><span class="en">Download</span>
+            <span class="os-name" data-os-name></span>
+          </a>
+          <a class="btn ghost" href="config.html"><span class="zh">線上產生設定檔</span><span class="en">Build your config online</span></a>
+        </div>
+        <p class="fine">
+          <span class="zh">免費、開放原始碼（MIT）· Windows／macOS／Linux · 不需要網路</span>
+          <span class="en">Free and open source (MIT) · Windows/macOS/Linux · no internet needed</span>
+        </p>
+      </div>
+
+      <!-- 即時示範：以 config.example.toml（月薪 40,000、09:00–18:00、午休 12:00–13:00）為例 -->
+      <div class="ticker" aria-live="off">
+        <div class="ticker-bar"><i></i><i></i><i></i><span>paytick</span></div>
+        <div class="ticker-body">
+          <div class="row top">
+            <span class="status" data-status></span>
+            <span class="clock" data-clock></span>
+          </div>
+          <div class="label"><span class="zh">今日累積</span><span class="en">Earned today</span></div>
+          <div class="amount">NT$ <span data-today>0.0000</span></div>
+          <div class="row">
+            <span class="dim"><span class="zh">每秒賺</span><span class="en">Per second</span></span>
+            <span class="rate" data-rate>+NT$ 0.0635</span>
+          </div>
+          <div class="progress"><span data-progress></span></div>
+          <div class="row small">
+            <span class="dim"><span class="zh">今日進度</span><span class="en">Today</span> <b data-pct>0%</b></span>
+            <span class="dim" data-off></span>
+          </div>
+          <div class="ding" data-ding>🔔 <span class="zh">叮！+1 元</span><span class="en">Ding! +NT$ 1</span></div>
+        </div>
+        <p class="ticker-note">
+          <span class="zh">示範：月薪 40,000、09:00–18:00，用你現在的時間計算</span>
+          <span class="en">Demo: NT$ 40,000/month, 09:00–18:00, using your current time</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 功能 ===== -->
+    <section id="features" class="band" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title"><span class="zh">做了什麼</span><span class="en">What it does</span></h2>
+        <div class="grid">
+          <article class="card"><b>⏱️</b>
+            <h3><span class="zh">即時薪水</span><span class="en">Live pay</span></h3>
+            <p><span class="zh">每秒賺、今日累積、本月累積、本月預期實領，上班中每秒更新 30 次。</span><span class="en">Per second, today, this month and expected take-home pay, refreshed 30 times a second.</span></p></article>
+          <article class="card"><b>🇹🇼</b>
+            <h3><span class="zh">台灣規則</span><span class="en">Taiwan rules</span></h3>
+            <p><span class="zh">勞健保、勞退級距（依官方公告）、國定假日與補班、發薪日遇假日提前或順延。</span><span class="en">Official insurance and pension brackets, public holidays and make-up days, payday moved around holidays.</span></p></article>
+          <article class="card"><b>⏰</b>
+            <h3><span class="zh">月薪或時薪</span><span class="en">Monthly or hourly</span></h3>
+            <p><span class="zh">打工、兼職也能用：每週班表、指定日期加班、夜班、加班與休息日倍率、部分工時級距。</span><span class="en">For part-time and shift work too: weekly shifts, extra dates, night shifts, overtime and rest-day rates, part-time brackets.</span></p></article>
+          <article class="card"><b>🌴</b>
+            <h3><span class="zh">請假</span><span class="en">Leave</span></h3>
+            <p><span class="zh">特休、事假、病假、公假，全天或半天，在月曆上點一下就算好扣薪。</span><span class="en">Annual, personal, sick and official leave, full or half day, deductions worked out from a calendar.</span></p></article>
+          <article class="card"><b>⏳</b>
+            <h3><span class="zh">倒數</span><span class="en">Countdowns</span></h3>
+            <p><span class="zh">工作區塊、午休、下班、放假、下個連假、發薪日，一眼就知道還要撐多久。</span><span class="en">Work blocks, lunch, clocking off, the weekend, the next long weekend and payday at a glance.</span></p></article>
+          <article class="card"><b>🎯</b>
+            <h3><span class="zh">小目標</span><span class="en">Small goals</span></h3>
+            <p><span class="zh">今天賺到幾碗拉麵、存錢去日本還要幾天，把一天切成很多個近在眼前的目標。</span><span class="en">How many bowls of ramen today paid for, how many days until that trip — small goals that are always close.</span></p></article>
+          <article class="card"><b>📅</b>
+            <h3><span class="zh">週、年檢視</span><span class="en">Week and year</span></h3>
+            <p><span class="zh">本週每天、今年每月賺了多少，拉遠一點看比較有成就感。</span><span class="en">What you earned each day this week and each month this year.</span></p></article>
+          <article class="card"><b>🧍</b>
+            <h3><span class="zh">久坐提醒</span><span class="en">Move reminders</span></h3>
+            <p><span class="zh">每坐 50 分鐘提醒起來動一動，附伸展建議；午休、下班自動歸零。</span><span class="en">A nudge with a stretch tip every 50 minutes of sitting; resets at lunch and after work.</span></p></article>
+          <article class="card"><b>✨</b>
+            <h3><span class="zh">好玩的</span><span class="en">Fun extras</span></h3>
+            <p><span class="zh">8 種跑馬燈、迷你模式、吉利數字與 13:14 彩蛋，還有一個秘技。</span><span class="en">8 marquee styles, a mini mode, lucky-number easter eggs, and a secret code.</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 畫面（由 scripts/site/screenshots.py 產生）===== -->
+    <section id="screens" class="wrap" aria-labelledby="screens-title">
+      <h2 id="screens-title"><span class="zh">實際畫面</span><span class="en">Screens</span></h2>
+      <p class="section-lead"><span class="zh">以下都是程式的真實輸出（範例設定），每次更新網站時自動重新產生。</span><span class="en">These are real outputs (example config), regenerated every time the site is published.</span></p>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-shot="dashboard"><span class="zh">儀表板</span><span class="en">Dashboard</span></button>
+        <button role="tab" aria-selected="false" data-shot="mini"><span class="zh">迷你模式</span><span class="en">Mini mode</span></button>
+        <button role="tab" aria-selected="false" data-shot="week"><span class="zh">週檢視</span><span class="en">Week view</span></button>
+        <button role="tab" aria-selected="false" data-shot="goals"><span class="zh">存錢目標</span><span class="en">Savings goals</span></button>
+        <button role="tab" aria-selected="false" data-shot="hourly"><span class="zh">時薪制</span><span class="en">Hourly pay</span></button>
+        <button role="tab" aria-selected="false" data-shot="shift"><span class="zh">班表</span><span class="en">Shifts</span></button>
+      </div>
+      <figure class="shot">
+        <img src="img/dashboard.svg" alt="PayTick 儀表板" data-shot-img width="799" height="636">
+        <figcaption data-caption></figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== 下載 ===== -->
+    <section id="download" class="band" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title"><span class="zh">下載離線安裝包</span><span class="en">Download the offline package</span></h2>
+        <p class="section-lead">
+          <span class="zh">安裝包已經包含所有相依套件，安裝時不需要網路。只需要先裝好 Python 3.11 以上。</span>
+          <span class="en">Each package includes every dependency, so installing needs no internet. You only need Python 3.11 or newer.</span>
+        </p>
+        <div class="downloads">
+          <a class="dl" data-target="windows-amd64" href="#"><b>🪟 Windows</b><span>64-bit</span></a>
+          <a class="dl" data-target="macos-arm64" href="#"><b>🍎 macOS</b><span class="zh">Apple 晶片（M1 以後）</span><span class="en">Apple silicon (M1+)</span></a>
+          <a class="dl" data-target="macos-x86_64" href="#"><b>🍎 macOS</b><span>Intel</span></a>
+          <a class="dl" data-target="linux-x86_64" href="#"><b>🐧 Linux</b><span>x86_64</span></a>
+        </div>
+        <p class="fine" data-no-repo hidden>
+          <span class="zh">（本機預覽：部署到 GitHub Pages 後，按鈕會自動連到最新的 Release。）</span>
+          <span class="en">(Local preview: once deployed to GitHub Pages, these buttons link to the latest release.)</span>
+        </p>
+        <div class="steps">
+          <div>
+            <h3>Windows</h3>
+            <ol>
+              <li><span class="zh">解壓縮 zip</span><span class="en">Unzip it</span></li>
+              <li><span class="zh">按兩下</span><span class="en">Double-click</span> <code>install.bat</code></li>
+              <li><span class="zh">執行</span><span class="en">Run</span> <code>paytick.bat</code><span class="zh">（建議用 Windows Terminal）</span><span class="en"> (Windows Terminal recommended)</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3>macOS / Linux</h3>
+            <ol>
+              <li><span class="zh">解壓縮 zip，在終端機進到資料夾</span><span class="en">Unzip it and open a terminal in the folder</span></li>
+              <li><code>./install.sh</code></li>
+              <li><code>./paytick</code></li>
+            </ol>
+          </div>
+        </div>
+        <p><a class="more" data-repo-link data-path="/releases" href="#"><span class="zh">所有版本與更新紀錄 →</span><span class="en">All releases and changelog →</span></a></p>
+      </div>
+    </section>
+
+    <!-- ===== 上手 ===== -->
+    <section id="start" class="wrap" aria-labelledby="start-title">
+      <h2 id="start-title"><span class="zh">三步驟上手</span><span class="en">Get started in three steps</span></h2>
+      <div class="start">
+        <div class="step"><span class="num">1</span>
+          <h3><span class="zh">安裝</span><span class="en">Install</span></h3>
+          <p><span class="zh">用上面的安裝包，或從原始碼：</span><span class="en">Use a package above, or from source:</span></p>
+          <pre><code>git clone <span data-repo-text>&lt;repo&gt;</span>
+cd PayTickForTaiwan
+python3 -m venv .venv
+.venv/bin/pip install -e .</code></pre>
+        </div>
+        <div class="step"><span class="num">2</span>
+          <h3><span class="zh">回答幾個問題</span><span class="en">Answer a few questions</span></h3>
+          <p><span class="zh">第一次執行會問月薪或時薪、上班時間、發薪日……不確定就按 Enter。</span><span class="en">The first run asks about your pay, hours and payday. Press Enter for defaults.</span></p>
+          <pre><code>paytick</code></pre>
+          <p class="alt"><span class="zh">或用</span><span class="en">Or use the</span> <a class="more" href="config.html"><span class="zh">網頁版設定檔產生器 →</span><span class="en">online config builder →</span></a></p>
+        </div>
+        <div class="step"><span class="num">3</span>
+          <h3><span class="zh">開著它上班</span><span class="en">Leave it running</span></h3>
+          <table class="keys">
+            <tr><td><kbd>l</kbd></td><td><span class="zh">請假</span><span class="en">Leave</span></td><td><kbd>w</kbd> <kbd>y</kbd></td><td><span class="zh">週／年</span><span class="en">Week/year</span></td></tr>
+            <tr><td><kbd>g</kbd></td><td><span class="zh">存錢目標</span><span class="en">Goals</span></td><td><kbd>m</kbd></td><td><span class="zh">迷你模式</span><span class="en">Mini mode</span></td></tr>
+            <tr><td><kbd>s</kbd></td><td><span class="zh">跑馬燈</span><span class="en">Marquee</span></td><td><kbd>␣</kbd></td><td><span class="zh">我動過了</span><span class="en">I moved</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="center"><a class="more" data-repo-link data-path="#readme" href="#"><span class="zh">完整說明（README）→</span><span class="en">Full documentation (README) →</span></a></p>
+    </section>
+
+    <!-- ===== 隱私 ===== -->
+    <section class="band" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" class="visually-hidden"><span class="zh">隱私與離線</span><span class="en">Privacy and offline use</span></h2>
+      <div class="wrap privacy">
+        <div><b>🔒</b>
+          <h3><span class="zh">薪水只留在你的電腦</span><span class="en">Your pay stays on your computer</span></h3>
+          <p><span class="zh">PayTick 執行時完全不連網、不收集任何資料。設定檔只有你自己能讀寫。</span><span class="en">PayTick never connects to the internet and collects nothing. Your config file is readable only by you.</span></p></div>
+        <div><b>📦</b>
+          <h3><span class="zh">離線也能裝</span><span class="en">Installs offline</span></h3>
+          <p><span class="zh">費率、國定假日、時區資料都內建；安裝包帶到沒有網路的電腦也能用。</span><span class="en">Rates, holidays and time zones are built in; the packages work on machines with no internet.</span></p></div>
+        <div><b>🧾</b>
+          <h3><span class="zh">算法公開</span><span class="en">Open calculations</span></h3>
+          <p><span class="zh">每個公式都寫在原始碼的中文註解裡；`paytick breakdown` 列出每一項扣除。</span><span class="en">Every formula is explained in the source; <code>paytick breakdown</code> lists each deduction.</span></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>
+      <span class="zh">MIT 授權 · 金額僅供參考，請以公司實際發放為準；秒薪不可作為加班費或勞動權益的計算依據。</span>
+      <span class="en">MIT licence · Figures are for reference only; your payslip is what counts. The per-second rate must not be used to calculate overtime or employment entitlements.</span>
+    </p>
+    <p><a data-repo-link href="#">GitHub</a></p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

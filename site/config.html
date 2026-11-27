@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設定檔產生器 · PayTick 薪秒跳</title>
+  <meta name="description" content="在瀏覽器填寫月薪或時薪、上班時間、班表、發薪日、存錢目標，產生 PayTick 的 config.toml；也可以開啟現有設定檔修改。全部在你的瀏覽器裡處理，不會上傳。">
+  <link rel="canonical" href="https://paytick.shyetech.com/config.html">
+  <meta name="repo" content="https://github.com/roycecole/pay-tick-taiwan">
+  <meta name="theme-color" content="#1e1f1c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PayTick 薪秒跳">
+  <meta property="og:title" content="PayTick 設定檔產生器">
+  <meta property="og:description" content="填幾個欄位，產生 PayTick 的設定檔。全部在瀏覽器裡處理，不會上傳。">
+  <meta property="og:url" content="https://paytick.shyetech.com/config.html">
+  <meta property="og:image" content="https://paytick.shyetech.com/og.png">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="builder">
+  <a class="skip" href="#form"><span class="zh">跳到表單</span><span class="en">Skip to the form</span></a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">💰 PayTick <span class="zh">薪秒跳</span></a>
+      <nav class="links" aria-label="主要選單">
+        <a href="./#features"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="./#download"><span class="zh">下載</span><span class="en">Download</span></a>
+        <a href="config.html" aria-current="page"><span class="zh">設定檔</span><span class="en">Config</span></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang" type="button" aria-label="切換語言 / Switch language">
+          <span class="zh">English</span><span class="en">中文</span>
+        </button>
+        <a class="gh" data-repo-link href="#">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1><span class="zh">設定檔產生器</span><span class="en">Config builder</span></h1>
+      <p class="lead">
+        <span class="zh">填好下面的欄位，下載 <code>config.toml</code> 給 PayTick 使用；也可以開啟現有的設定檔來修改。跟 <code>paytick config</code> 問答式設定的內容一樣。</span>
+        <span class="en">Fill in the fields and download a <code>config.toml</code> for PayTick, or open an existing config to edit it. It covers the same settings as <code>paytick config</code>.</span>
+      </p>
+      <p class="privacy-note">🔒
+        <span class="zh">全部在你的瀏覽器裡處理：開啟的檔案與填寫的薪資不會上傳到任何地方，關掉頁面就清除。</span>
+        <span class="en">Everything happens in your browser: files you open and the pay you enter are never uploaded anywhere, and are cleared when you close the page.</span>
+      </p>
+    </header>
+
+    <section class="loader" aria-labelledby="loader-title">
+      <h2 id="loader-title" class="visually-hidden"><span class="zh">開始</span><span class="en">Start</span></h2>
+      <label class="dropzone" data-drop>
+        <input type="file" accept=".toml,text/plain" data-file hidden>
+        <b>📂 <span class="zh">開啟現有的設定檔</span><span class="en">Open an existing config</span></b>
+        <span class="zh">點這裡選檔案，或把 config.toml／paytick.toml 拖進來</span>
+        <span class="en">Click to choose a file, or drop config.toml / paytick.toml here</span>
+      </label>
+      <div class="loader-buttons">
+        <button type="button" class="btn ghost" data-example><span class="zh">從範例開始</span><span class="en">Start from the example</span></button>
+        <button type="button" class="btn ghost" data-reset><span class="zh">全部清空</span><span class="en">Start over</span></button>
+      </div>
+      <p class="notice" data-notice role="status" hidden></p>
+    </section>
+
+    <div class="builder-grid">
+      <form id="form" class="form" novalidate autocomplete="off">
+        <!-- ===== 計薪 ===== -->
+        <fieldset>
+          <legend><span class="zh">薪資</span><span class="en">Pay</span></legend>
+          <div class="field full" data-field="salary.type">
+            <span class="label"><span class="zh">計薪方式</span><span class="en">Pay type</span></span>
+            <div class="seg">
+              <label><input type="radio" name="paytype" value="monthly" data-path="salary.type" checked><span class="zh">月薪</span><span class="en">Monthly</span></label>
+              <label><input type="radio" name="paytype" value="hourly" data-path="salary.type"><span class="zh">時薪（打工、兼職、排班）</span><span class="en">Hourly (part-time, shifts)</span></label>
+            </div>
+          </div>
+          <label class="field" data-field="salary.monthly" data-show="monthly">
+            <span class="label"><span class="zh">月薪（稅前，元）</span><span class="en">Monthly salary (before deductions, NT$)</span></span>
+            <input type="number" min="1" step="1" inputmode="numeric" data-path="salary.monthly" data-type="number" placeholder="40000">
+          </label>
+          <label class="field" data-field="salary.hourly" data-show="hourly">
+            <span class="label"><span class="zh">時薪（稅前，元）</span><span class="en">Hourly rate (before deductions, NT$)</span></span>
+            <input type="number" min="1" step="any" inputmode="decimal" data-path="salary.hourly" data-type="number" placeholder="200">
+          </label>
+          <label class="field" data-field="employment.start_date">
+            <span class="label"><span class="zh">到職日（選填）</span><span class="en">Start date (optional)</span></span>
+            <input type="date" data-path="employment.start_date" data-type="text">
+            <small><span class="zh">到職當月會按天數折算；留空代表全月在職。</span><span class="en">Your first month is pro-rated; leave empty if you were employed all month.</span></small>
+          </label>
+          <label class="field" data-field="salary.voluntary_pension_percent">
+            <span class="label"><span class="zh">勞退自願提繳（%）</span><span class="en">Voluntary pension (%)</span></span>
+            <input type="number" min="0" max="6" step="any" inputmode="decimal" data-path="salary.voluntary_pension_percent" data-type="number">
+            <small><span class="zh">0–6，沒有自提就填 0。</span><span class="en">0–6; 0 if you don't contribute.</span></small>
+          </label>
+          <label class="field" data-field="salary.nhi_dependents">
+            <span class="label"><span class="zh">健保眷屬人數</span><span class="en">Health-insurance dependants</span></span>
+            <input type="number" min="0" step="1" inputmode="numeric" data-path="salary.nhi_dependents" data-type="int">
+            <small><span class="zh">計費最多 3 人。</span><span class="en">Charged for up to 3.</span></small>
+          </label>
+        </fieldset>
+
+        <!-- ===== 月薪制：上下班時間 ===== -->
+        <fieldset data-show="monthly">
+          <legend><span class="zh">上下班時間</span><span class="en">Working hours</span></legend>
+          <label class="field" data-field="schedule.start">
+            <span class="label"><span class="zh">上班</span><span class="en">Start</span></span>
+            <input type="time" data-path="schedule.start" data-type="text">
+          </label>
+          <label class="field" data-field="schedule.end">
+            <span class="label"><span class="zh">下班</span><span class="en">End</span></span>
+            <input type="time" data-path="schedule.end" data-type="text">
+          </label>
+          <label class="field" data-field="schedule.break_start">
+            <span class="label"><span class="zh">午休開始（不休息就清空）</span><span class="en">Break start (clear for none)</span></span>
+            <input type="time" data-path="schedule.break_start" data-type="text">
+          </label>
+          <label class="field" data-field="schedule.break_end">
+            <span class="label"><span class="zh">午休結束</span><span class="en">Break end</span></span>
+            <input type="time" data-path="schedule.break_end" data-type="text">
+          </label>
+        </fieldset>
+
+        <!-- ===== 時薪制：班表 ===== -->
+        <fieldset data-show="hourly">
+          <legend><span class="zh">每週班表</span><span class="en">Weekly shifts</span></legend>
+          <p class="hint full">
+            <span class="zh">每天最多兩段，中間是休息（不計薪）；不上班就留空。下班比上班早代表夜班（隔天下班，算上班那天的班）。</span>
+            <span class="en">Up to two parts a day with an unpaid break in between; leave empty for days off. An end earlier than the start is a night shift (it belongs to the day it starts).</span>
+          </p>
+          <div class="shift-table full" data-field="shifts" data-shift-table></div>
+          <label class="check full" data-field="shifts.holiday_work">
+            <input type="checkbox" data-path="shifts.holiday_work" data-type="bool">
+            <span><span class="zh">國定假日照班表上班（工資加倍）；不勾＝放假、工資照給</span><span class="en">Work public holidays as scheduled (double pay); unticked = day off with pay</span></span>
+          </label>
+          <label class="field" data-field="shifts.rest_day">
+            <span class="label"><span class="zh">休息日（選填）</span><span class="en">Rest day (optional)</span></span>
+            <select data-path="shifts.rest_day" data-type="text" data-weekday-select></select>
+            <small><span class="zh">這天上班算休息日加班（1.34／1.67／2.67 倍）。</span><span class="en">Working this day counts as rest-day overtime (×1.34/1.67/2.67).</span></small>
+          </label>
+        </fieldset>
+
+        <fieldset data-show="hourly">
+          <legend><span class="zh">指定日期的班表</span><span class="en">Shifts on specific dates</span></legend>
+          <p class="hint full">
+            <span class="zh">加班、換班、代班：蓋過每週班表。勾「不上班」代表那天休假。</span>
+            <span class="en">Overtime, swaps, covering: these override the weekly pattern. Tick "Day off" for a day you're not working.</span>
+          </p>
+          <div class="rows full" data-list="shift_dates"></div>
+          <button type="button" class="btn small full" data-add="shift_dates">＋ <span class="zh">新增日期</span><span class="en">Add a date</span></button>
+        </fieldset>
+
+        <!-- ===== 發薪與級距 ===== -->
+        <fieldset>
+          <legend><span class="zh">發薪日與投保級距</span><span class="en">Payday and insurance brackets</span></legend>
+          <label class="field" data-field="payday.day">
+            <span class="label"><span class="zh">每月發薪日</span><span class="en">Payday</span></span>
+            <input type="number" min="1" max="31" step="1" inputmode="numeric" data-path="payday.day" data-type="int">
+          </label>
+          <label class="field" data-field="payday.holiday_rule">
+            <span class="label"><span class="zh">遇到假日</span><span class="en">If it's a holiday</span></span>
+            <select data-path="payday.holiday_rule" data-type="text">
+              <option value="before">提前 / earlier</option>
+              <option value="after">順延 / later</option>
+              <option value="none">不調整 / unchanged</option>
+            </select>
+          </label>
+          <p class="hint full">
+            <span class="zh">投保級距：0 = 依薪資自動對應（時薪制自動用部分工時級距）；-1 = 不在這份工作投保（例如健保依附家人）；或填公司實際申報的金額。</span>
+            <span class="en">Brackets: 0 = automatic from your pay (hourly pay uses part-time brackets); -1 = not insured through this job (e.g. health insurance through family); or the amount your employer declared.</span>
+          </p>
+          <label class="field third" data-field="brackets.labor">
+            <span class="label"><span class="zh">勞保</span><span class="en">Labour</span></span>
+            <input type="number" min="-1" step="1" inputmode="numeric" data-path="brackets.labor" data-type="int">
+          </label>
+          <label class="field third" data-field="brackets.nhi">
+            <span class="label"><span class="zh">健保</span><span class="en">Health</span></span>
+            <input type="number" min="-1" step="1" inputmode="numeric" data-path="brackets.nhi" data-type="int">
+          </label>
+          <label class="field third" data-field="brackets.pension">
+            <span class="label"><span class="zh">勞退</span><span class="en">Pension</span></span>
+            <input type="number" min="-1" step="1" inputmode="numeric" data-path="brackets.pension" data-type="int">
+          </label>
+        </fieldset>
+
+        <!-- ===== 公司行事曆、簽到 ===== -->
+        <fieldset>
+          <legend><span class="zh">公司行事曆與簽到</span><span class="en">Company calendar and check-ins</span></legend>
+          <label class="field" data-field="calendar.extra_holidays">
+            <span class="label"><span class="zh">公司另外放假的日子</span><span class="en">Extra company holidays</span></span>
+            <textarea rows="3" placeholder="2026-12-31" data-path="calendar.extra_holidays" data-type="lines"></textarea>
+            <small><span class="zh">一行一個日期 YYYY-MM-DD。</span><span class="en">One YYYY-MM-DD date per line.</span></small>
+          </label>
+          <label class="field" data-field="calendar.extra_workdays">
+            <span class="label"><span class="zh">公司另外上班的日子</span><span class="en">Extra company workdays</span></span>
+            <textarea rows="3" placeholder="2026-02-14" data-path="calendar.extra_workdays" data-type="lines"></textarea>
+          </label>
+          <label class="check" data-field="checkin.auto">
+            <input type="checkbox" data-path="checkin.auto" data-type="bool">
+            <span><span class="zh">上班日開啟儀表板時自動簽到</span><span class="en">Check in automatically on workdays</span></span>
+          </label>
+          <label class="field" data-field="checkin.initial_days">
+            <span class="label"><span class="zh">另外加計的簽到天數</span><span class="en">Extra check-in days</span></span>
+            <input type="number" min="0" step="1" inputmode="numeric" data-path="checkin.initial_days" data-type="int">
+          </label>
+        </fieldset>
+
+        <!-- ===== 儀表板 ===== -->
+        <fieldset>
+          <legend><span class="zh">儀表板</span><span class="en">Dashboard</span></legend>
+          <label class="field" data-field="blocks.minutes">
+            <span class="label"><span class="zh">工作區塊（分鐘，0 = 不顯示）</span><span class="en">Work blocks (minutes, 0 = off)</span></span>
+            <input type="number" min="0" max="240" step="5" inputmode="numeric" data-path="blocks.minutes" data-type="int">
+          </label>
+          <label class="field" data-field="display.marquee">
+            <span class="label"><span class="zh">跑馬燈</span><span class="en">Marquee</span></span>
+            <select data-path="display.marquee" data-type="text">
+              <option value="coin">💰 金幣 / coins</option>
+              <option value="fish">🐟 魚群 / fish</option>
+              <option value="spiral">🌀 螺旋 / spiral</option>
+              <option value="rainbow">🌈 彩虹 / rainbow</option>
+              <option value="wave">🌊 波浪 / wave</option>
+              <option value="ecg">💓 心電圖 / heartbeat</option>
+              <option value="stars">✨ 星空 / stars</option>
+              <option value="text">💬 自訂文字 / your own text</option>
+            </select>
+          </label>
+          <label class="field full" data-field="display.marquee_text">
+            <span class="label"><span class="zh">自訂跑馬燈文字</span><span class="en">Marquee text</span></span>
+            <input type="text" maxlength="60" data-path="display.marquee_text" data-type="text">
+          </label>
+          <label class="check" data-field="display.mini">
+            <input type="checkbox" data-path="display.mini" data-type="bool">
+            <span><span class="zh">啟動時用迷你模式</span><span class="en">Start in mini mode</span></span>
+          </label>
+          <label class="check" data-field="display.easter_eggs">
+            <input type="checkbox" data-path="display.easter_eggs" data-type="bool">
+            <span><span class="zh">隨機彩蛋</span><span class="en">Easter eggs</span></span>
+          </label>
+          <label class="check" data-field="move.enabled">
+            <input type="checkbox" data-path="move.enabled" data-type="bool">
+            <span><span class="zh">久坐提醒</span><span class="en">Movement reminders</span></span>
+          </label>
+          <label class="field" data-field="move.minutes">
+            <span class="label"><span class="zh">每坐幾分鐘提醒</span><span class="en">Remind after (minutes)</span></span>
+            <input type="number" min="10" max="180" step="5" inputmode="numeric" data-path="move.minutes" data-type="int">
+          </label>
+          <label class="check" data-field="move.bell">
+            <input type="checkbox" data-path="move.bell" data-type="bool">
+            <span><span class="zh">提醒時嗶一聲</span><span class="en">Beep with reminders</span></span>
+          </label>
+        </fieldset>
+
+        <!-- ===== 戰利品 ===== -->
+        <fieldset>
+          <legend><span class="zh">戰利品里程碑</span><span class="en">Treat milestones</span></legend>
+          <label class="check full" data-field="treats.enabled">
+            <input type="checkbox" data-path="treats.enabled" data-type="bool">
+            <span><span class="zh">顯示「今天賺到了什麼」</span><span class="en">Show what today's pay could buy</span></span>
+          </label>
+          <div class="rows full" data-list="treats"></div>
+          <div class="row-buttons full">
+            <button type="button" class="btn small" data-add="treats">＋ <span class="zh">新增戰利品</span><span class="en">Add a treat</span></button>
+            <button type="button" class="btn small ghost" data-default-treats><span class="zh">恢復預設清單</span><span class="en">Restore defaults</span></button>
+          </div>
+        </fieldset>
+
+        <!-- ===== 存錢目標 ===== -->
+        <fieldset>
+          <legend><span class="zh">存錢目標</span><span class="en">Savings goals</span></legend>
+          <label class="check full" data-field="goals.enabled">
+            <input type="checkbox" data-path="goals.enabled" data-type="bool">
+            <span><span class="zh">在儀表板顯示</span><span class="en">Show on the dashboard</span></span>
+          </label>
+          <p class="hint full">
+            <span class="zh">每天實領的「比例 %」存進目標，從「開始日」算起；「已存」是開始日之前已經存的。</span>
+            <span class="en">The percentage of each day's take-home pay goes towards the goal from the start date; "Saved" is what you had before that.</span>
+          </p>
+          <div class="rows full" data-list="goals"></div>
+          <button type="button" class="btn small full" data-add="goals">＋ <span class="zh">新增目標</span><span class="en">Add a goal</span></button>
+        </fieldset>
+      </form>
+
+      <!-- ===== 結果 ===== -->
+      <aside class="output" aria-labelledby="out-title">
+        <div class="output-inner">
+          <h2 id="out-title"><span class="zh">你的設定檔</span><span class="en">Your config file</span></h2>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+          <ul class="errors" data-errors></ul>
+          <div class="out-buttons">
+            <button type="button" class="btn primary" data-download>⬇ <span class="zh">下載 config.toml</span><span class="en">Download config.toml</span></button>
+            <button type="button" class="btn ghost" data-copy><span class="zh">複製</span><span class="en">Copy</span></button>
+          </div>
+          <details class="where" open>
+            <summary><span class="zh">下載後放在哪裡？</span><span class="en">Where does it go?</span></summary>
+            <p><b>macOS / Linux</b></p>
+            <pre><code>mkdir -p ~/.config/paytick
+mv ~/Downloads/config.toml ~/.config/paytick/</code></pre>
+            <p><b>Windows（PowerShell）</b></p>
+            <pre><code>New-Item -ItemType Directory -Force "$env:APPDATA\paytick"
+Move-Item "$HOME\Downloads\config.toml" "$env:APPDATA\paytick\"</code></pre>
+            <p>
+              <span class="zh">或放在任何地方，用 <code>paytick --config 路徑</code> 指定。放好後執行 <code>paytick breakdown</code> 確認。</span>
+              <span class="en">Or keep it anywhere and run <code>paytick --config PATH</code>. Then run <code>paytick breakdown</code> to check it.</span>
+            </p>
+          </details>
+          <pre class="toml" tabindex="0" aria-label="config.toml"><code data-toml></code></pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <template id="tpl-shift_dates">
+    <div class="row-item date-row">
+      <input type="date" data-k="date" aria-label="日期 / date">
+      <span class="times">
+        <input type="time" data-k="a1" aria-label="第一段開始 / first part start">–<input type="time" data-k="b1" aria-label="第一段結束 / first part end">
+        <input type="time" data-k="a2" aria-label="第二段開始（選填）/ second part start (optional)">–<input type="time" data-k="b2" aria-label="第二段結束 / second part end">
+      </span>
+      <label class="mini-check"><input type="checkbox" data-k="off"> <span class="zh">不上班</span><span class="en">Day off</span></label>
+      <button type="button" class="remove" data-remove aria-label="刪除 / remove">✕</button>
+    </div>
+  </template>
+  <template id="tpl-treats">
+    <div class="row-item treat-row">
+      <input type="text" data-k="icon" maxlength="4" aria-label="圖示 / icon" placeholder="🍜">
+      <input type="text" data-k="name" aria-label="名稱 / name" placeholder="拉麵">
+      <input type="number" data-k="price" min="1" step="any" inputmode="decimal" aria-label="價格 / price" placeholder="300">
+      <button type="button" class="remove" data-remove aria-label="刪除 / remove">✕</button>
+    </div>
+  </template>
+  <template id="tpl-goals">
+    <div class="row-item goal-row">
+      <input type="text" data-k="icon" maxlength="4" aria-label="圖示 / icon" placeholder="✈️">
+      <input type="text" data-k="name" aria-label="名稱 / name" placeholder="日本旅行">
+      <label><span class="zh">金額</span><span class="en">Amount</span><input type="number" data-k="amount" min="1" step="1" inputmode="numeric" placeholder="50000"></label>
+      <label><span class="zh">比例 %</span><span class="en">Percent</span><input type="number" data-k="percent" min="0.1" max="100" step="any" inputmode="decimal" placeholder="20"></label>
+      <label><span class="zh">開始日</span><span class="en">From</span><input type="date" data-k="since"></label>
+      <label><span class="zh">已存</span><span class="en">Saved</span><input type="number" data-k="saved" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+      <button type="button" class="remove" data-remove aria-label="刪除 / remove">✕</button>
+    </div>
+  </template>
+
+  <noscript><p class="wrap">這個頁面需要 JavaScript。/ This page needs JavaScript.</p></noscript>
+  <footer class="wrap footer">
+    <p>
+      <span class="zh">MIT 授權 · 設定檔只存在你的電腦。</span>
+      <span class="en">MIT licence · Your config stays on your computer.</span>
+    </p>
+  </footer>
+  <script src="common.js"></script>
+  <script type="module" src="config.js"></script>
+</body>
+</html>
