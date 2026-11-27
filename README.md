@@ -1,6 +1,7 @@
 # PayTick 薪秒跳
 
 [![最新版本](https://img.shields.io/github/v/release/roycecole/pay-tick-taiwan?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/roycecole/pay-tick-taiwan/releases/latest)
+[![測試](https://github.com/roycecole/pay-tick-taiwan/actions/workflows/ci.yml/badge.svg)](https://github.com/roycecole/pay-tick-taiwan/actions/workflows/ci.yml)
 
 **繁體中文** · [English](README.en.md) · 🌐 [網站](https://paytick.shyetech.com/) · 🛠️ [線上設定檔產生器](https://paytick.shyetech.com/config.html)
 
