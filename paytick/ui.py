@@ -284,7 +284,10 @@ class Dashboard:
                                 subtitle="m 完整 · s 跑馬燈 · q 離開", border_style="blue", width=WIDTH)
 
         # 「本月預期」只跟月份模型（含請假）有關，建構時填一次即可，不必每幀更新
-        _set(self.expected, f"NT$ {money(model.expected, 0)}", "bold magenta")
+        # 本月預期有零頭時（時薪制）顯示到分，不四捨五入到元：
+        # 否則 21,641.30 會顯示成 21,641，月底目前累積 21,641.3000 看起來就超過了本月預期
+        cents = 0 if model.expected == model.expected.to_integral_value() else 2
+        _set(self.expected, f"NT$ {money(model.expected, cents)}", "bold magenta")
         if model.leaves:
             days = f"{model.leave_days.normalize():f}"  # normalize 去掉多餘的 0：1.0 → 1、1.50 → 1.5
             _set(self.expected_note, f"請假 {days} 天，扣 {money(model.leave_deduction, 0)}", "dim")

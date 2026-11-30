@@ -222,3 +222,57 @@ def test_dashboard_renders(cfg, cal):
         con.print(dashboard(snapshot(cfg, cal, at(ts), set()), Fx(phase=1.3, ding=1)))
     out = con.export_text()
     assert "963.4" in out and "今天發薪" in out
+
+
+# ---- 目前累積不會超過本月預期 ----
+
+from datetime import timedelta as _td
+
+from paytick.leave import Leave as _Leave
+from paytick.ui import dashboard as _dashboard
+
+
+def _month_end_ok(c, cal, last_day, leaves=None, step_min=10):
+    """整天每 step_min 分鐘檢查一次：目前累積 ≤ 本月預期，下班後剛好相等。"""
+    exp = None
+    t = at(f"{last_day} 00:00:00")
+    for i in range(0, 24 * 60, step_min):
+        s = snapshot(c, cal, t + _td(minutes=i), set(), leaves=leaves)
+        exp = s.model.expected
+        assert s.month_earned <= exp, (s.now, s.month_earned, exp)
+    assert s.month_earned == exp  # 23:50：月底剛好等於，不多不少
+    return s
+
+
+def test_month_end_lands_exactly_on_expected(cal):
+    # 跟問題回報的畫面同樣的設定：月薪 65,000、勞退 6%、11/16 到職、08:30–17:30
+    c = cfgmod.from_dict({"salary": {"monthly": 65000, "voluntary_pension_percent": 6},
+                          "schedule": {"start": "08:30", "end": "17:30"},
+                          "employment": {"start_date": "2026-11-16"}, "payday": {"day": 5, "holiday_rule": "after"}})
+    s = snapshot(c, cal, at("2026-11-30 15:30:20.301"), set())
+    assert (s.model.expected, s.model.workday_count) == (28887, 11)
+    assert f"{s.today_earned:.4f}"[:9] == "1971.4193" and f"{s.month_earned:.4f}"[:10] == "28232.3284"
+    end = _month_end_ok(c, cal, "2026-11-30")
+    assert end.month_earned == 28887  # 以前會是 28887.00000000000000000000001
+    # 請假（含半天）也一樣
+    lv = {date(2026, 11, 18): _Leave("事假"), date(2026, 11, 30): _Leave("病假", "下午")}
+    _month_end_ok(c, cal, "2026-11-30", lv)
+
+
+def test_hourly_expected_shows_cents_and_is_not_exceeded(cal):
+    c = cfgmod.from_dict({"salary": {"type": "hourly", "hourly": 196.5},
+                          "shifts": {"mon": "10:00-15:00", "fri": "18:00-23:00", "sat": ["09:00-12:00", "13:00-19:00"]}})
+    s = _month_end_ok(c, cal, "2026-12-31")
+    exp = s.model.expected
+    assert exp == exp.quantize(Decimal("0.01"))
+    lines = "\n".join(_lines_of(_dashboard(s)))
+    shown_exp = Decimal(lines.split("本月預期")[1].split("NT$")[1].split()[0].replace(",", ""))
+    shown_now = Decimal(lines.split("目前累積")[1].split("NT$")[1].split()[0].replace(",", ""))
+    assert shown_exp == exp and shown_now <= shown_exp  # 畫面上也不會「看起來」超過
+
+
+def _lines_of(panel):
+    from rich.console import Console
+    con = Console(width=70, record=True, color_system=None)
+    con.print(panel)
+    return con.export_text().splitlines()

@@ -26,7 +26,7 @@ import bisect
 import calendar as _cal
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
 from .breaks import BreakInfo, find_breaks
@@ -282,7 +282,10 @@ class PayModel:
     def expected(self) -> Decimal:
         """本月預期實領 = 實質月薪 − 請假扣薪（時薪制：每天可拿的錢加總）。"""
         if self.hourly_mode:
-            return sum((self.earned_on(d) for d in self.paid_dates), Decimal(0))
+            # 時薪制每天的錢有很多位小數（時薪 × 實領比例），加總後取到「分」：
+            # 畫面顯示到分，月底的目前累積也會剛好停在這個數字（見 plan_day 最後一天的餘數）
+            total = sum((self.earned_on(d) for d in self.paid_dates), Decimal(0))
+            return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return self.deductions.net - self.leave_deduction
 
     @property
@@ -517,6 +520,7 @@ class DayPlan:
     leave_span: tuple[int, int] | None = None  # 請假那段時間（當天第幾秒），全天為 None
     lump: Decimal = Decimal(0)  # 請假那段可拿的錢，一開始就計入
     day_cap: Decimal = Decimal(0)  # 今天最多能拿的錢 = 日薪 − 請假扣薪
+    month_cap: Decimal = Decimal(0)  # 本月預期實領：目前累積永遠不超過它
     breaks: BreakInfo | None = None
     off_at: datetime | None = None  # 下一段假開始前，最後一個上班日的下班時間
     blocks: tuple[tuple[int, int, int], ...] = ()  # 工作區塊
@@ -596,7 +600,7 @@ class DayPlan:
             per_second_now=rate_now,
             per_second=self.per_second,
             today_earned=today,
-            month_earned=self.month_base + today,
+            month_earned=min(self.month_base + today, self.month_cap),
             day_progress=progress,
             checkin_days=self.checkin_days,
             payday=self.payday,
@@ -666,6 +670,11 @@ def plan_day(
         intervals, leave_span = halves[other], halves[leave.part][0]
     worked = sum(b - a for a, b in intervals)
     day_cap = model.pay_on(today) if workday else model.holiday_pay.get(today, Decimal(0))
+    # 本月最後一個有錢可拿的日子：拿「本月預期 − 之前已拿」剛好的餘數。
+    # 日薪 = 實質月薪 ÷ 上班日數，除不盡會留下極小的誤差（例如 28,887 ÷ 11），
+    # 每天加起來可能比本月預期多一點點或少一點點；最後一天把誤差吸收掉，月底的目前累積就剛好等於本月預期。
+    if model.paid_dates and today == model.paid_dates[-1]:
+        day_cap = max(model.expected - month_base, Decimal(0))
     # 請假那段可拿的錢 = 今天最多能拿的 − 有上班那段會賺的（不小於 0）
     # 不上班但工資照給的國定假日：整天的錢一開始就計入
     tiers = model.rate_tiers_on(today)
@@ -714,6 +723,7 @@ def plan_day(
         per_second=per_second,
         daily=model.daily_on(today),
         month_base=month_base,
+        month_cap=model.expected,
         checkin_days=checkin_count,
         payday=pay,
         pay_at=pay_at,

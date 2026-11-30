@@ -1,5 +1,9 @@
 # 更新紀錄 / Changelog
 
+## 未發布 / Unreleased
+
+- 修正：月底「目前累積」可能比「本月預期」多出一點點（日薪除不盡的誤差），時薪制的本月預期有零頭時畫面也會看起來被超過。現在本月最後一個上班日會補上剛好的餘數，目前累積不會超過本月預期；時薪制的本月預期顯示到分 / Fix: "earned this month" could end slightly above "expected this month" (a division remainder), and hourly expected pay with cents could look exceeded on screen. The last paid day now takes exactly the remainder, the month total is capped at the expected amount, and hourly expected pay is shown to the cent
+
 ## 0.1.0 — 2026-11-27
 
 第一個公開版本 / First public release.
