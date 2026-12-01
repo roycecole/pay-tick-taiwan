@@ -24,6 +24,7 @@ weekend, handles leave deductions, tracks savings goals, and reminds you to get 
 │ 今日累積         NT$ 1,027.9285                              │
 │ 目前累積        NT$ 35,749.0714 11 月計薪 21 天              │
 │ 本月預期             NT$ 38,376 實質月薪，未請假             │
+│ 上月實領             NT$ 38,376 10 月全月 · 計薪 20 天       │
 │ 累計簽到日                 1 天                              │
 │ 今日進度   ███████████████████████░░░░░░░░░░░░░░░░░░   56.2% │
 │ 工作區塊   ███┊█▅░░░            第 5/8 段  剩 30:00          │
@@ -50,7 +51,7 @@ Per-second     = hourly rate ÷ 3600
 
 ## Features
 
-- **Live pay**: earned per second, earned today, earned this month and expected take-home pay, refreshed 30 times a second while you work.
+- **Live pay**: earned per second, earned today, earned this month and expected take-home pay, refreshed 30 times a second while you work, plus last month's take-home pay to check against your payslip.
 - **Monthly or hourly pay**: a monthly salary, or hourly pay for part-time and shift work (weekly shift pattern, paid or double-paid public holidays).
 - **Taiwan rules**: 2026/2027 insurance and pension brackets, public holidays and make-up workdays, payday moved earlier or later when it falls on a holiday, and pro-rated pay for your first month.
 - **Leave**: annual, personal, sick and official leave, full day or half day, with automatic pay deductions.
@@ -194,6 +195,7 @@ also delete that `paytick.toml` and the `checkins.json`, `leaves.json` and `data
 | 今日累積 | Earned today |
 | 目前累積 | Earned this month so far |
 | 本月預期 | Expected take-home pay this month (after leave deductions) |
+| 上月實領 | Last month's take-home pay, worked out the same way, to check against your payslip (hidden if you hadn't started yet) |
 | 累計簽到日 | Days checked in |
 | 今日進度 | Progress through today's working hours |
 | 工作區塊 | Work blocks: the morning and afternoon split into chunks (default 60 minutes) |
@@ -301,6 +303,7 @@ or at the midpoint of the day if there's no lunch break. The pay for the half yo
 the day; the other half accumulates second by second as usual.
 
 - **本月預期 (expected this month)**: take-home pay minus leave deductions.
+- **上月實領 (last month)**: last month's take-home pay from the same settings, including last month's leave, so you can check it against what was paid in. It's hidden if you hadn't started yet, and says 到職起 (from start date) if you started that month.
 - Leave days don't tick up: the whole day's pay (daily rate minus deduction) is added at once, so at the end of the month "earned this month" equals "expected this month".
 - Full days of leave don't count as check-in days; half days still do, because you worked the other half.
 

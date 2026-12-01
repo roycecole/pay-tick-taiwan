@@ -340,3 +340,25 @@ def test_cycle_marquee_shows_banner(cfg, cal):
     fx.phase = 10  # 橫幅 3 秒後消失，換成魚群
     d.update(s, fx)
     assert "><>" in d.stream.plain
+
+
+def test_last_month_row(cfg, cal, cfg_started):
+    from paytick.cli import _last_month
+    from paytick.earnings import build_model
+    s = snapshot(cfg, cal, at("2026-12-01 10:00:00"), set())
+    last = _last_month(cfg, cal, s.model, {})
+    assert (last.year, last.month) == (2026, 11)
+    text = "\n".join(_lines(dashboard(s, last=last)))
+    nov = build_model(cfg, cal, 2026, 11)
+    assert "上月實領" in text and f"{nov.expected:,.0f}" in text
+    assert "11 月全月 · 計薪 21 天" in text
+    # 沒傳上月模型（或上月還沒到職）就不顯示這一行
+    assert "上月實領" not in "\n".join(_lines(dashboard(s)))
+    assert _last_month(cfg_started, cal, build_model(cfg_started, cal, 2026, 11), {}) is None
+    # 上月到職：說明寫「到職起」
+    s2 = snapshot(cfg_started, cal, at("2026-12-01 10:00:00"), set())
+    text = "\n".join(_lines(dashboard(s2, last=_last_month(cfg_started, cal, s2.model, {}))))
+    assert "11 月到職起" in text
+    # 一月看上個月 = 去年十二月
+    jan = build_model(cfg, cal, 2027, 1)
+    assert (_last_month(cfg, cal, jan, {}).year, _last_month(cfg, cal, jan, {}).month) == (2026, 12)

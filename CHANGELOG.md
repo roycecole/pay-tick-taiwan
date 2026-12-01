@@ -1,7 +1,8 @@
 # 更新紀錄 / Changelog
 
-## 未發布 / Unreleased
+## 0.1.1 — 2026-12-01
 
+- 新增：儀表板多一行「上月實領」，列出用同一份設定算出的上個月實領金額（含上月請假），可以跟薪資單對照；上個月還沒到職就不顯示 / New: a "last month" row on the dashboard shows last month's take-home pay from the same settings, including leave, to check against your payslip; hidden if you hadn't started yet
 - 修正：月底「目前累積」可能比「本月預期」多出一點點（日薪除不盡的誤差），時薪制的本月預期有零頭時畫面也會看起來被超過。現在本月最後一個上班日會補上剛好的餘數，目前累積不會超過本月預期；時薪制的本月預期顯示到分 / Fix: "earned this month" could end slightly above "expected this month" (a division remainder), and hourly expected pay with cents could look exceeded on screen. The last paid day now takes exactly the remainder, the month total is capped at the expected amount, and hourly expected pay is shown to the cent
 
 ## 0.1.0 — 2026-11-27

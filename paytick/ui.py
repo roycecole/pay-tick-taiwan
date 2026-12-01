@@ -160,8 +160,11 @@ class Dashboard:
 
     def __init__(self, model: PayModel, ladder: TreatLadder | None = None, mini: bool = False,
                  marquee: str = "coin", marquee_text: str = mq.DEFAULT_TEXT, eggs: bool = True,
-                 goals: GoalBook | None = None, move: MoveCoach | None = None):
+                 goals: GoalBook | None = None, move: MoveCoach | None = None,
+                 last: PayModel | None = None):
         self.model = model
+        # 上個月的模型：顯示「上月實領」，讓使用者對照實際入帳金額；上月還沒到職就不顯示
+        self.last = last if last is not None and last.workday_count and last.expected > 0 else None
         self.mini = mini  # True：顯示迷你面板（只有幾行），False：完整儀表板
         self.marquee = marquee  # 跑馬燈樣式
         self.marquee_text = marquee_text
@@ -188,6 +191,7 @@ class Dashboard:
         self.today, self.today_note = T(), T()
         self.month, self.month_note = T(style="bold"), T(style="dim")
         self.expected, self.expected_note = T(), T(style="dim")
+        self.last_val, self.last_note = T(), T(style="dim")
         self.checkin, self.emp = T(), T(style="dim")
         self.day_bar, self.day_pct = T(), T()
         self.pay_days, self.pay_date = T(), T(style="dim")
@@ -220,6 +224,8 @@ class Dashboard:
         body.add_row("今日累積", self.today, self.today_note)
         body.add_row("目前累積", self.month, self.month_note)
         body.add_row("本月預期", self.expected, self.expected_note)
+        if self.last:
+            body.add_row("上月實領", self.last_val, self.last_note)
         body.add_row("累計簽到日", self.checkin, self.emp)
 
         day = _grid(LABEL_W, BAR_W, 7, right=2)
@@ -286,8 +292,7 @@ class Dashboard:
         # 「本月預期」只跟月份模型（含請假）有關，建構時填一次即可，不必每幀更新
         # 本月預期有零頭時（時薪制）顯示到分，不四捨五入到元：
         # 否則 21,641.30 會顯示成 21,641，月底目前累積 21,641.3000 看起來就超過了本月預期
-        cents = 0 if model.expected == model.expected.to_integral_value() else 2
-        _set(self.expected, f"NT$ {money(model.expected, cents)}", "bold magenta")
+        _set(self.expected, f"NT$ {_whole_or_cents(model.expected)}", "bold magenta")
         if model.leaves:
             days = f"{model.leave_days.normalize():f}"  # normalize 去掉多餘的 0：1.0 → 1、1.50 → 1.5
             _set(self.expected_note, f"請假 {days} 天，扣 {money(model.leave_deduction, 0)}", "dim")
@@ -296,6 +301,9 @@ class Dashboard:
             _set(self.expected_note, f"時薪 {money(model.rate, 0)} × 排班 {hours:g} 小時", "dim")
         else:
             _set(self.expected_note, "實質月薪，未請假", "dim")
+        if self.last:
+            _set(self.last_val, f"NT$ {_whole_or_cents(self.last.expected)}", "green")
+            _set(self.last_note, _last_note(self.last), "dim")
 
     @property
     def panel(self) -> Panel:
@@ -517,6 +525,22 @@ class Dashboard:
         self._key = None
 
 
+def _whole_or_cents(x: Decimal) -> str:
+    """整數金額顯示到元，有零頭（時薪制）就顯示到分。"""
+    return money(x, 0 if x == x.to_integral_value() else 2)
+
+
+def _last_note(m: PayModel) -> str:
+    """「上月實領」右邊的說明：哪個月、計薪幾天、有沒有請假。"""
+    span = "到職起" if m.deductions.prorate_days is not None else "全月"
+    note = f"{m.month} 月{span} · 計薪 {m.workday_count} 天"
+    if m.leaves:
+        note += f" · 請假 {m.leave_days.normalize():f} 天"
+    if m.warnings:
+        note += " · 預估"
+    return note
+
+
 def _mmss(sec: float) -> str:
     """秒數 → 'MM:SS'，超過一小時 → 'H:MM:SS'。只到秒，不需要每幀重畫。"""
     whole = int(sec + 0.999)  # 無條件進位：剩 0.4 秒時顯示 00:01，而不是 00:00
@@ -658,7 +682,7 @@ def dashboard(s: Snapshot, fx: Fx | None = None, ladder: TreatLadder | None = No
 
     **opts 是「其他具名參數」，原樣轉給 Dashboard（mini、marquee、marquee_text）。
     """
-    d = Dashboard(s.model, ladder, **opts)
+    d = Dashboard(s.model, ladder, **opts)  # opts 可帶 last=上月模型
     d.update(s, fx or Fx(animate=False, ms=False))
     return d.panel
 
