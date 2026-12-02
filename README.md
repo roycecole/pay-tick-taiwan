@@ -36,6 +36,7 @@
 │ 發薪週期   ███████████████████████████████▉░░░░░░░░░   77.9% │
 │ 放假倒數      0 天 03:30:00.000 11/28（六）起放 2 天         │
 │ 下個連假                  28 天 行憲紀念日連假 12/25 起 3 天 │
+│                                         paytick.shyetech.com │
 ╰── l 請假·w 週·y 年·g 目標·m 迷你·s 跑馬燈·空白 動過·q 離開 ──╯
 ```
 
@@ -64,12 +65,27 @@
 
 ### 1. 安裝
 
-需要 **Python 3.11 以上**（[下載 Python](https://www.python.org/downloads/)；Windows 安裝時請勾選「Add python.exe to PATH」）。
 選一種方式安裝：
 
-**A. 離線安裝包（最簡單，不需要網路）**
+**A. 雙擊版（最簡單：不用裝 Python，也不需要網路）**
 
-到 [Releases](https://github.com/roycecole/pay-tick-taiwan/releases/latest) 頁面下載符合你電腦的 zip：
+到 [Releases](https://github.com/roycecole/pay-tick-taiwan/releases/latest) 頁面下載符合你電腦的檔案：
+
+| 電腦 | 檔案 |
+| --- | --- |
+| Windows 10／11（64 位元） | `PayTick-windows.exe` |
+| Mac（M1／M2／M3／M4） | `PayTick-macos-arm64.zip` |
+| Mac（Intel） | `PayTick-macos-x86_64.zip` |
+
+- **Windows**：按兩下 `PayTick.exe`。若出現藍色的「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
+- **Mac**：解壓縮得到 `PayTick.app`（可拖到「應用程式」）。第一次請**按右鍵 →「打開」**，再按一次「打開」；之後直接按兩下就行。
+- 第一次執行會用幾個問題幫你建立設定，之後每次按兩下就是儀表板，按 `q` 離開。設定檔放在 Windows 的 `%APPDATA%\paytick\config.toml`、Mac 的 `~/.config/paytick/config.toml`。
+- 這兩個程式沒有付費的開發者簽章，所以系統第一次會警告；程式不連網、不寫入設定檔以外的東西，原始碼都在這個倉庫，也可以自己打包（見〈開發〉）。
+- 想用指令的人：在終端機加參數執行，例如 Windows 的 `PayTick.exe verify 28887`，Mac 的 `PayTick.app/Contents/Resources/PayTick/PayTick verify 28887`。
+
+**B. 離線安裝包（需要 Python 3.11 以上，不需要網路）**
+
+給想用 pip 安裝、或要自己改程式的人。需要 **Python 3.11 以上**（[下載 Python](https://www.python.org/downloads/)；Windows 安裝時請勾選「Add python.exe to PATH」）。到同一個 Releases 頁面下載符合你電腦的 zip：
 
 | 電腦 | 檔案 |
 | --- | --- |
@@ -82,7 +98,7 @@
 - **Windows**：按兩下 `install.bat`，完成後執行同資料夾的 `paytick.bat`。
 - **macOS／Linux**：在終端機進到資料夾，執行 `bash install.sh`，之後用 `./paytick` 啟動。
 
-**B. 從原始碼安裝**
+**C. 從原始碼安裝**
 
 ```bash
 git clone https://github.com/roycecole/pay-tick-taiwan.git
@@ -153,6 +169,7 @@ PayTick 不會改系統設定、PATH 或登錄檔，所有東西都在兩個地�
 
 | 安裝方式 | 怎麼移除 |
 | --- | --- |
+| 雙擊版 | 刪除 `PayTick.exe`（Windows）或 `PayTick.app`（Mac）即可，沒有安裝任何其他東西 |
 | 離線安裝包 | 直接刪除解壓縮出來的整個資料夾（裡面的 `venv`、`paytick.bat`／`paytick` 都會一起刪掉） |
 | 從原始碼安裝 | 刪除專案資料夾；只想移除套件、保留原始碼的話，執行 `.venv/bin/pip uninstall paytick`（Windows：`.venv\Scripts\pip uninstall paytick`） |
 | 自己用 pip 裝在其他環境 | `pip uninstall paytick` |
@@ -532,7 +549,17 @@ marquee_text = "再撐一下就週末了"
 PayTick **執行時完全不連網**：勞健保費率、國定假日、時區資料都內建在套件裡（`paytick/data/` 與 `tzdata`）。
 測試裡有一項把網路整個封掉後跑過所有指令，確保不會偷偷連網。
 
-只有「安裝」需要相依套件，所以提供離線安裝包（見「快速上手」的方式 A）。自己打包：
+雙擊版（方式 A）把 Python 與所有東西都包在裡面，什麼都不用裝。只有用 pip 安裝才需要相依套件，所以另外提供離線安裝包（見「快速上手」的方式 B）。
+
+自己打包雙擊版（PyInstaller 不能跨平台，要在哪個系統就打哪個系統；發布流程是每個系統各用一台 runner 打包）：
+
+```bash
+pip install . pyinstaller
+pyinstaller --noconfirm --distpath dist/app --workpath build/app scripts/app/paytick.spec
+scripts/app/make_mac_app.sh arm64      # 只有 macOS：包成 PayTick.app 並壓成 zip（Intel 請用 x86_64）
+```
+
+Windows 會得到 `dist/app/PayTick.exe`。自己打包離線安裝包：
 
 ```bash
 scripts/offline/pack.sh                  # 打包給這台電腦的系統

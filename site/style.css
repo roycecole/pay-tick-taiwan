@@ -178,6 +178,8 @@ h3 { font-size: 17px; margin: 10px 0 6px; }
 
 /* ---- 下載 ---- */
 .downloads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.downloads.three { grid-template-columns: repeat(3, 1fr); }
+.sub { margin-top: 36px; }
 .dl {
   display: flex; flex-direction: column; gap: 2px; text-decoration: none;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
@@ -229,7 +231,7 @@ kbd {
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 56px; }
   .grid, .start, .privacy { grid-template-columns: 1fr 1fr; }
-  .downloads { grid-template-columns: 1fr 1fr; }
+  .downloads, .downloads.three { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .links { display: none; }

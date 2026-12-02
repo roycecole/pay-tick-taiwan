@@ -26,12 +26,18 @@
     "macos-arm64": { zh: "Mac（Apple 晶片）", en: "Mac (Apple silicon)" },
     "linux-x86_64": "Linux",
   };
-  const zipUrl = (t) => (repo ? `${repo}/releases/latest/download/paytick-${t}.zip` : null);
+  // 雙擊版：Windows 是單一 PayTick.exe，Mac 是內含 PayTick.app 的 zip；Linux 只有離線安裝包
+  const appFile = { "windows-amd64": "PayTick-windows.exe", "macos-arm64": "PayTick-macos-arm64.zip", "macos-x86_64": "PayTick-macos-x86_64.zip" };
+  const zipUrl = (t, kind) => {
+    if (!repo) return null;
+    const file = kind === "app" && appFile[t] ? appFile[t] : `paytick-${t}.zip`;
+    return `${repo}/releases/latest/download/${file}`;
+  };
   $$(".dl").forEach((a) => {
-    const url = zipUrl(a.dataset.target);
+    const url = zipUrl(a.dataset.target, a.dataset.kind);
     if (url) a.href = url;
     else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
-    a.classList.toggle("mine", a.dataset.target === os);
+    a.classList.toggle("mine", a.dataset.target === os && a.dataset.kind === "app");
   });
   if (!repo) $("[data-no-repo]").hidden = false;
   function renderOs() {
@@ -40,7 +46,7 @@
     if (!os) { name.textContent = ""; return; }
     const l = osLabel[os];
     name.textContent = `· ${typeof l === "string" ? l : l[lang]}`;
-    const url = zipUrl(os);
+    const url = zipUrl(os, os === "linux-x86_64" ? undefined : "app");
     if (url) btn.href = url;
   }
 

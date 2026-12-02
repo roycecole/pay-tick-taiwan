@@ -40,6 +40,7 @@ weekend, handles leave deductions, tracks savings goals, and reminds you to get 
 │ 發薪週期   ███████████████████████████████▉░░░░░░░░░   77.9% │
 │ 放假倒數      0 天 03:30:00.000 11/28（六）起放 2 天         │
 │ 下個連假                  28 天 行憲紀念日連假 12/25 起 3 天 │
+│                                         paytick.shyetech.com │
 ╰── l 請假·w 週·y 年·g 目標·m 迷你·s 跑馬燈·空白 動過·q 離開 ──╯
 ```
 
@@ -68,12 +69,27 @@ Per-second     = hourly rate ÷ 3600
 
 ### 1. Install
 
-You need **Python 3.11 or newer** ([download Python](https://www.python.org/downloads/); on Windows, tick "Add python.exe to PATH" during setup).
 Pick one way to install:
 
-**A. Offline package (easiest, no internet needed)**
+**A. Double-click app (easiest: no Python, no internet)**
 
-Download the zip for your computer from the [Releases](https://github.com/roycecole/pay-tick-taiwan/releases/latest) page:
+Download the file for your computer from the [Releases](https://github.com/roycecole/pay-tick-taiwan/releases/latest) page:
+
+| Computer | File |
+| --- | --- |
+| Windows 10 / 11 (64-bit) | `PayTick-windows.exe` |
+| Mac (M1/M2/M3/M4) | `PayTick-macos-arm64.zip` |
+| Mac (Intel) | `PayTick-macos-x86_64.zip` |
+
+- **Windows**: double-click `PayTick.exe`. If a blue "Windows protected your PC" box appears, click "More info" → "Run anyway".
+- **Mac**: unzip to get `PayTick.app` (you can drag it to Applications). The first time, **right-click → Open**, then click Open again; after that, a plain double-click works.
+- The first run asks a few questions to create your settings; after that, every double-click shows the dashboard, and `q` quits. The config lives at `%APPDATA%\paytick\config.toml` on Windows and `~/.config/paytick/config.toml` on Mac.
+- These apps don't carry a paid developer signature, so the system warns you the first time. They never go online, and the source is in this repository — you can build them yourself (see Development).
+- Prefer commands? Run it from a terminal with arguments, for example `PayTick.exe verify 28887` on Windows or `PayTick.app/Contents/Resources/PayTick/PayTick verify 28887` on Mac.
+
+**B. Offline package (needs Python 3.11+, no internet)**
+
+For people who want a pip install or to modify the code. You need **Python 3.11 or newer** ([download Python](https://www.python.org/downloads/); on Windows, tick "Add python.exe to PATH" during setup). Download the zip for your computer from the same Releases page:
 
 | Computer | File |
 | --- | --- |
@@ -86,7 +102,7 @@ Unzip it, then:
 - **Windows**: double-click `install.bat`. When it finishes, run `paytick.bat` in the same folder.
 - **macOS/Linux**: open a terminal in the folder, run `bash install.sh`, then start it with `./paytick`.
 
-**B. From source**
+**C. From source**
 
 ```bash
 git clone https://github.com/roycecole/pay-tick-taiwan.git
@@ -158,6 +174,7 @@ PayTick doesn't change system settings, your PATH or the registry. Everything li
 
 | Installed with | How to remove it |
 | --- | --- |
+| Double-click app | Delete `PayTick.exe` (Windows) or `PayTick.app` (Mac). Nothing else was installed |
 | Offline package | Delete the whole unzipped folder (its `venv` and `paytick.bat` / `paytick` go with it) |
 | From source | Delete the project folder; to remove only the package and keep the source, run `.venv/bin/pip uninstall paytick` (Windows: `.venv\Scripts\pip uninstall paytick`) |
 | pip in another environment | `pip uninstall paytick` |
@@ -585,7 +602,15 @@ a 🔔 叮！ ("ding!") each time you earn another NT$ 1, and a flashing message
 PayTick **never connects to the internet**: insurance rates, public holidays and time-zone data are bundled with it
 (`paytick/data/` and `tzdata`). A test blocks the network entirely and runs every command to make sure it stays that way.
 
-Only installation needs the dependencies, which is what the offline packages are for (option A in the quick start). To build them yourself:
+The double-click apps (option A) bundle Python and everything else, so they need nothing at all. Only a pip install needs the dependencies, which is what the offline packages are for (option B in the quick start). To build the double-click app for the system you're on (PyInstaller can't cross-compile; the release workflow builds each system on its own runner):
+
+```bash
+pip install . pyinstaller
+pyinstaller --noconfirm --distpath dist/app --workpath build/app scripts/app/paytick.spec
+scripts/app/make_mac_app.sh arm64      # macOS only: wrap it as PayTick.app and zip it (x86_64 on Intel)
+```
+
+On Windows this gives `dist/app/PayTick.exe`. To build the offline packages yourself:
 
 ```bash
 scripts/offline/pack.sh                  # for this computer's system

@@ -362,3 +362,13 @@ def test_last_month_row(cfg, cal, cfg_started):
     # 一月看上個月 = 去年十二月
     jan = build_model(cfg, cal, 2027, 1)
     assert (_last_month(cfg, cal, jan, {}).year, _last_month(cfg, cal, jan, {}).month) == (2026, 12)
+
+
+def test_homepage_shown_and_clickable(cfg, cal):
+    from rich.console import Console
+    s = snapshot(cfg, cal, at("2026-12-01 10:00:00"), set())
+    assert "paytick.shyetech.com" in "\n".join(_lines(dashboard(s)))
+    con = Console(width=70, force_terminal=True, color_system="standard", record=False)
+    with con.capture() as cap:
+        con.print(dashboard(s))
+    assert "\x1b]8;" in cap.get() and "https://paytick.shyetech.com/" in cap.get()  # 終端機超連結（OSC 8）

@@ -30,6 +30,7 @@ from .marquee import STYLE_NAMES
 from .move import MoveCoach
 from .ui import breakdown as render_breakdown
 from .treats import TreatLadder
+from . import HOMEPAGE
 from .ui import Dashboard, Fx, dashboard, money
 from .workcal import HOLIDAY_RULES, WorkCalendar
 
@@ -50,7 +51,7 @@ def _utf8_output() -> None:
 
 
 _utf8_output()
-app = typer.Typer(help="PayTick 薪秒跳：上班薪資秒跳計算器", add_completion=False)
+app = typer.Typer(help="PayTick 薪秒跳：上班薪資秒跳計算器", epilog=f"網站與下載：{HOMEPAGE}", add_completion=False)
 console = Console()
 
 # 多個指令共用的選項，先定義一次再重複使用

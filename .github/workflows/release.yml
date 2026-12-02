@@ -1,7 +1,8 @@
 # 推送版本標籤（例如 git tag v0.1.0 && git push --tags）時：
 #   1. 打包四種系統的離線安裝包
 #   2. 在真的 Windows／macOS／Linux 上「不連網」安裝並執行一次
-#   3. 都通過才建立 GitHub Release，附上 zip
+#   3. 打包雙擊版（Windows 的 PayTick.exe、macOS 的 PayTick.app），並實際執行一次
+#   4. 都通過才建立 GitHub Release，附上 zip 與 exe
 name: Release
 
 on:
@@ -62,8 +63,58 @@ jobs:
           PYTHON=python bash install.sh   # 跟說明一樣用 bash 執行（解壓縮不一定保留執行權限）
           ./paytick -c config.example.toml --at "2026-11-27 14:30:00" --once
 
+  # 雙擊版：PyInstaller 不能跨平台打包，所以每個系統各在自己的 runner 上打一次。
+  # Windows 是單一 PayTick.exe；macOS 是內含 PayTick.app 的 zip（Apple 晶片與 Intel 各一份）。
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows }
+          - { os: macos-latest, name: macos-arm64 }
+          - { os: macos-15-intel, name: macos-x86_64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        shell: bash
+        run: |
+          python -m pip install . pyinstaller
+          pyinstaller --noconfirm --distpath dist/app --workpath build/app scripts/app/paytick.spec
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: cp dist/app/PayTick.exe dist/app/PayTick-windows.exe
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: scripts/app/make_mac_app.sh ${{ matrix.name == 'macos-arm64' && 'arm64' || 'x86_64' }}
+      - name: Run the packaged app (no Python involved)
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            bin=dist/app/PayTick-windows.exe
+          else
+            unzip -q dist/app/PayTick-macos-*.zip -d dist/app/unzipped
+            bin=dist/app/unzipped/PayTick.app/Contents/Resources/PayTick/PayTick
+          fi
+          "$bin" -c config.example.toml --at "2026-11-27 14:30:00" --once | tee out.txt
+          grep -q "NT\$ 38,376" out.txt
+          "$bin" -c config.example.toml verify 38376 --month 2026-11 --at "2026-12-02 10:00"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.name }}
+          path: |
+            dist/app/PayTick-windows.exe
+            dist/app/PayTick-macos-*.zip
+          if-no-files-found: error
+
   release:
-    needs: smoke
+    needs: [smoke, app]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -72,6 +123,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: offline-packs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: app-*
+          merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" *.zip *.exe --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

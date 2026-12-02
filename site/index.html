@@ -176,10 +176,41 @@
     <!-- ===== 下載 ===== -->
     <section id="download" class="band" aria-labelledby="download-title">
       <div class="wrap">
-        <h2 id="download-title"><span class="zh">下載離線安裝包</span><span class="en">Download the offline package</span></h2>
+        <h2 id="download-title"><span class="zh">下載</span><span class="en">Download</span></h2>
+        <h3><span class="zh">一般使用：按兩下就能用（Windows／Mac）</span><span class="en">Just double-click (Windows / Mac)</span></h3>
         <p class="section-lead">
-          <span class="zh">安裝包已經包含所有相依套件，安裝時不需要網路。只需要先裝好 Python 3.11 以上。</span>
-          <span class="en">Each package includes every dependency, so installing needs no internet. You only need Python 3.11 or newer.</span>
+          <span class="zh">不需要安裝 Python，也不需要網路。下載後按兩下，第一次會問你幾個問題來建立設定，之後就是儀表板。</span>
+          <span class="en">No Python and no internet needed. Download, double-click, answer a few questions the first time, and you get the dashboard.</span>
+        </p>
+        <div class="downloads three">
+          <a class="dl" data-kind="app" data-target="windows-amd64" href="#"><b>🪟 Windows 10 / 11</b><span>PayTick.exe</span></a>
+          <a class="dl" data-kind="app" data-target="macos-arm64" href="#"><b>🍎 macOS</b><span class="zh">Apple 晶片（M1 以後）</span><span class="en">Apple silicon (M1+)</span></a>
+          <a class="dl" data-kind="app" data-target="macos-x86_64" href="#"><b>🍎 macOS</b><span>Intel</span></a>
+        </div>
+        <p class="fine" data-no-repo hidden>
+          <span class="zh">（本機預覽：部署到 GitHub Pages 後，按鈕會自動連到最新的 Release。）</span>
+          <span class="en">(Local preview: once deployed to GitHub Pages, these buttons link to the latest release.)</span>
+        </p>
+        <div class="steps">
+          <div>
+            <h3>Windows</h3>
+            <ol>
+              <li><span class="zh">按兩下 <code>PayTick.exe</code></span><span class="en">Double-click <code>PayTick.exe</code></span></li>
+              <li><span class="zh">若出現藍色「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」（程式沒有付費簽章，每個下載的檔案第一次都會這樣）</span><span class="en">If a blue "Windows protected your PC" box appears, click "More info" → "Run anyway" (the app isn't paid-code-signed, so every download shows this once)</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3>macOS</h3>
+            <ol>
+              <li><span class="zh">解壓縮 zip，得到 <code>PayTick.app</code>（可拖到「應用程式」）</span><span class="en">Unzip to get <code>PayTick.app</code> (you can drag it to Applications)</span></li>
+              <li><span class="zh">第一次請<b>按右鍵 →「打開」</b>，再按一次「打開」（沒有付費簽章，直接按兩下會被擋）；之後就能直接按兩下</span><span class="en">The first time, <b>right-click → Open</b>, then click Open again (not paid-signed, so a plain double-click is blocked); after that, double-click works</span></li>
+            </ol>
+          </div>
+        </div>
+        <h3 class="sub"><span class="zh">進階：離線安裝包（需要 Python 3.11 以上）</span><span class="en">Advanced: offline package (needs Python 3.11+)</span></h3>
+        <p class="section-lead">
+          <span class="zh">給想用 pip 安裝、或要自己改程式的人。已經包含所有相依套件，安裝時不需要網路。</span>
+          <span class="en">For people who want a pip install or to modify the code. Includes every dependency, so installing needs no internet.</span>
         </p>
         <div class="downloads">
           <a class="dl" data-target="windows-amd64" href="#"><b>🪟 Windows</b><span>64-bit</span></a>
@@ -187,10 +218,6 @@
           <a class="dl" data-target="macos-x86_64" href="#"><b>🍎 macOS</b><span>Intel</span></a>
           <a class="dl" data-target="linux-x86_64" href="#"><b>🐧 Linux</b><span>x86_64</span></a>
         </div>
-        <p class="fine" data-no-repo hidden>
-          <span class="zh">（本機預覽：部署到 GitHub Pages 後，按鈕會自動連到最新的 Release。）</span>
-          <span class="en">(Local preview: once deployed to GitHub Pages, these buttons link to the latest release.)</span>
-        </p>
         <div class="steps">
           <div>
             <h3>Windows</h3>

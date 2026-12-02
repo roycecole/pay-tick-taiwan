@@ -32,6 +32,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+from . import HOMEPAGE
 from .earnings import PayModel, Snapshot
 from .leave import LEAVE_STYLE
 from . import marquee as mq
@@ -263,6 +264,9 @@ class Dashboard:
         rest.add_row("放假倒數", self.off_val, self.off_note)
         rest.add_row("下個連假", self.long_val, self.long_note)
         parts += [Text("─" * INNER, style="grey35"), pay, cycle, rest]
+        # 作品網址：支援超連結的終端機可以直接點；其他終端機也看得到文字，選取後即可複製
+        parts.append(Text(HOMEPAGE.removeprefix("https://").rstrip("/"), style=f"dim link {HOMEPAGE}",
+                          justify="right", no_wrap=True))
         parts += [Text(f"⚠ {w}", style="yellow") for w in model.warnings]
         self.full_panel = Panel(Group(*parts), subtitle="l 請假·w 週·y 年·g 目標·m 迷你·s 跑馬燈·空白 動過·q 離開",
                                 border_style="blue", width=WIDTH)
