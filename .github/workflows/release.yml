@@ -104,7 +104,8 @@ jobs:
           fi
           "$bin" -c config.example.toml --at "2026-11-27 14:30:00" --once | tee out.txt
           grep -q "NT\$ 38,376" out.txt
-          "$bin" -c config.example.toml verify 38376 --month 2026-11 --at "2026-12-02 10:00"
+          "$bin" verify 38376 -c config.example.toml --month 2026-11 --at "2026-12-02 10:00" | tee verify.txt
+          grep -q "相符" verify.txt
       - uses: actions/upload-artifact@v4
         with:
           name: app-${{ matrix.name }}
