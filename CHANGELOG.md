@@ -1,6 +1,6 @@
 # 更新紀錄 / Changelog
 
-## 未發布 / Unreleased
+## 0.1.2 — 2026-12-02
 
 - 新增：雙擊版，不用裝 Python、不需要網路。Windows 的 `PayTick.exe`、Mac 的 `PayTick.app`（Apple 晶片與 Intel）；第一次執行會問問題建立設定，之後按兩下就是儀表板，出錯時視窗會停住讓你看訊息。原本的離線安裝包保留，給想用 pip 或改程式的人 / New: double-click apps with no Python and no internet needed — `PayTick.exe` for Windows and `PayTick.app` for Mac (Apple silicon and Intel). The first run asks questions to create your settings, after that a double-click opens the dashboard, and errors keep the window open so you can read them. The offline packages stay for people who want pip or to modify the code
 - 新增：`paytick verify 金額` 薪資單對帳。跟工具算的實領比對，相符顯示 ✓；對不上時列出可能的原因（公司沒扣某一項、級距或眷屬人數不同、請假沒扣薪、差整天日薪或整小時）/ New: `paytick verify AMOUNT` checks a payslip against the tool's take-home figure and, when they differ, lists likely causes (a skipped deduction, a different bracket or number of dependents, leave not deducted, a gap of whole days or hours)
