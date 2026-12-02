@@ -1,6 +1,6 @@
 # 更新紀錄 / Changelog
 
-## 未發布 / Unreleased
+## 0.1.3 — 2026-12-02
 
 - 新增：網頁版 https://paytick.shyetech.com/app.html ，不用下載直接在瀏覽器使用。在瀏覽器裡執行跟程式版同一份 Python（Pyodide），數字完全一樣；有即時薪水與倒數、戰利品、存錢目標、久坐提醒、請假、扣除明細、薪資單對帳。設定只存在你的瀏覽器，第一次載入後離線也能用。設定檔產生器多了「開始使用網頁版」。網站內容一併更新 / New: a web app at https://paytick.shyetech.com/app.html, nothing to download. It runs the same Python as the app in your browser (Pyodide), so numbers are identical; live pay and countdowns, treats, savings goals, move reminders, leave, breakdown and payslip check. Settings stay in your browser and it works offline after the first load. The config builder gets a "Start using the web app" button, and the website content is updated
 

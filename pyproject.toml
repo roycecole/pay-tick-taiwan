@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paytick"
-version = "0.1.2"
+version = "0.1.3"
 description = "PayTick 薪秒跳：依上下班時間與台灣勞健保扣除後的實質薪資，即時顯示上班賺到的錢"
 readme = "README.md"
 license = "MIT"
