@@ -74,8 +74,8 @@
 | 電腦 | 檔案 |
 | --- | --- |
 | Windows 10／11（64 位元） | `PayTick-windows.exe` |
-| Mac（M1／M2／M3／M4） | `PayTick-macos-arm64.zip` |
-| Mac（Intel） | `PayTick-macos-x86_64.zip` |
+| Mac（M1／M2／M3／M4） | `PayTick-mac-apple-silicon.zip` |
+| Mac（Intel） | `PayTick-mac-intel.zip` |
 
 - **Windows**：按兩下 `PayTick.exe`。若出現藍色的「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
 - **Mac**：解壓縮得到 `PayTick.app`（可拖到「應用程式」）。第一次請**按右鍵 →「打開」**，再按一次「打開」；之後直接按兩下就行。

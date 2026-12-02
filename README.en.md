@@ -78,8 +78,8 @@ Download the file for your computer from the [Releases](https://github.com/royce
 | Computer | File |
 | --- | --- |
 | Windows 10 / 11 (64-bit) | `PayTick-windows.exe` |
-| Mac (M1/M2/M3/M4) | `PayTick-macos-arm64.zip` |
-| Mac (Intel) | `PayTick-macos-x86_64.zip` |
+| Mac (M1/M2/M3/M4) | `PayTick-mac-apple-silicon.zip` |
+| Mac (Intel) | `PayTick-mac-intel.zip` |
 
 - **Windows**: double-click `PayTick.exe`. If a blue "Windows protected your PC" box appears, click "More info" → "Run anyway".
 - **Mac**: unzip to get `PayTick.app` (you can drag it to Applications). The first time, **right-click → Open**, then click Open again; after that, a plain double-click works.

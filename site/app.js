@@ -27,7 +27,7 @@
     "linux-x86_64": "Linux",
   };
   // 雙擊版：Windows 是單一 PayTick.exe，Mac 是內含 PayTick.app 的 zip；Linux 只有離線安裝包
-  const appFile = { "windows-amd64": "PayTick-windows.exe", "macos-arm64": "PayTick-macos-arm64.zip", "macos-x86_64": "PayTick-macos-x86_64.zip" };
+  const appFile = { "windows-amd64": "PayTick-windows.exe", "macos-arm64": "PayTick-mac-apple-silicon.zip", "macos-x86_64": "PayTick-mac-intel.zip" };
   const zipUrl = (t, kind) => {
     if (!repo) return null;
     const file = kind === "app" && appFile[t] ? appFile[t] : `paytick-${t}.zip`;

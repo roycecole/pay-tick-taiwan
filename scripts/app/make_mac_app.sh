@@ -45,7 +45,9 @@ chmod +x "$out/Contents/MacOS/PayTick"
 # 沒有開發者帳號時用「臨時簽章」：Apple Silicon 的 Mac 要求每個程式都有簽章才能執行
 codesign --force --deep --sign - "$out" 2>/dev/null || echo "（codesign 失敗，略過）"
 
-zip="dist/app/PayTick-macos-${arch}.zip"
+# 檔名不能跟離線安裝包（paytick-macos-*.zip）只差大小寫：GitHub 的附件檔名不分大小寫，會互相衝突
+case "$arch" in arm64) label="apple-silicon" ;; *) label="intel" ;; esac
+zip="dist/app/PayTick-mac-${label}.zip"
 rm -f "$zip"
 ditto -c -k --keepParent "$out" "$zip"  # ditto 會保留執行權限，一般 zip 不會
 echo "完成：$zip"
