@@ -141,6 +141,7 @@ Start `paytick` when you get to work and leave it open. The keys you'll use most
 
 ```bash
 paytick breakdown                                      # how your pay is calculated: insurance, pension, daily/hourly/per-second rates
+paytick verify 28887                                   # check a payslip against the tool (last month; --month 2026-11 for another)
 paytick goals add 日本旅行 50000 --percent 20 --icon ✈️   # save 20% of each day's take-home pay for a Japan trip
 paytick --at "2026-12-31 17:59:50"                      # pretend it's a different time (watch the last seconds of the year)
 paytick --mini --marquee fish                           # mini mode with the fish marquee
@@ -221,6 +222,7 @@ also delete that `paytick.toml` and the `checkins.json`, `leaves.json` and `data
 | `paytick --once` | Print the dashboard once and exit |
 | `paytick --at "2026-11-27 14:30:00" --once` | Calculate as if it were a given time |
 | `paytick breakdown` | Deductions, leave deductions, expected take-home pay, and daily/hourly/per-second rates |
+| `paytick verify AMOUNT` | Check a payslip: AMOUNT is the take-home pay on it (last month by default, `--month YYYY-MM` for another). A match shows ✓; otherwise it lists likely causes, such as a deduction the company skipped, a different bracket or number of dependents, leave not deducted, or a gap of exactly whole days or hours |
 | `paytick week` / `paytick year` | Print the week view / year view |
 | `paytick goals` | Savings goal progress and estimated finish dates |
 | `paytick goals add 日本旅行 50000 -p 20 --icon ✈️` | Add a savings goal (`--saved` amount already saved, `--since` start date) |

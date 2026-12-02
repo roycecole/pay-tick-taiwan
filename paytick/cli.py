@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import gc
 import time as _time
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Optional
@@ -30,7 +30,7 @@ from .marquee import STYLE_NAMES
 from .move import MoveCoach
 from .ui import breakdown as render_breakdown
 from .treats import TreatLadder
-from .ui import Dashboard, Fx, dashboard
+from .ui import Dashboard, Fx, dashboard, money
 from .workcal import HOLIDAY_RULES, WorkCalendar
 
 
@@ -373,6 +373,63 @@ def main(
             mem_s = f"，記憶體峰值 {mem:.1f} MB" if mem is not None else ""
             console.print(f"[dim]檢查 {ticks} 幀，計時重畫 {renders} 次（略過 {100 * (1 - renders / ticks):.0f}%）"
                           f"，按鍵重畫 {key_renders} 次{mem_s}[/]")
+
+
+def _parse_amount(text: str) -> Decimal:
+    """薪資單金額：可以帶千分位逗號、NT$ 或「元」。"""
+    t = text.upper().replace("NT$", "").replace("$", "").replace(",", "").replace("元", "").strip()
+    try:
+        v = Decimal(t)
+    except InvalidOperation:
+        raise typer.BadParameter(f"看不懂這個金額：{text}") from None
+    if v < 0:
+        raise typer.BadParameter("金額不能是負的")
+    return v
+
+
+@app.command()
+def verify(
+    amount: str = typer.Argument(..., help="薪資單上的實領金額，例如 28887 或 28,887"),
+    month: Optional[str] = typer.Option(None, "--month", "-m", help="哪個月的薪資單 YYYY-MM（預設：上個月）"),
+    config: Optional[Path] = ConfigOpt,
+    at: Optional[str] = AtOpt,
+):
+    """薪資單對帳：跟工具算的實領比對，對不上就列出可能的原因。"""
+    from .verify import diagnose
+
+    actual = _parse_amount(amount)
+    cfg = _load(config, allow_setup=False)
+    now = _now(at)
+    if month:
+        try:
+            y, m = (int(x) for x in month.split("-"))
+            date(y, m, 1)
+        except ValueError:
+            raise typer.BadParameter("月份格式須為 YYYY-MM，例如 2026-11") from None
+    else:
+        y, m = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
+    v = diagnose(cfg, _calendar(cfg), load_leaves(cfg.path), y, m, actual)
+    if not v.model.workday_count:
+        console.print(f"[yellow]{y} 年 {m} 月在設定的到職日之前（或沒有排班），工具沒有這個月的資料可以比。[/]")
+        raise typer.Exit(1)
+    console.print(f"[bold]{y} 年 {m} 月[/]  薪資單 NT$ {money(actual, 0)}  ·  工具算出 NT$ {money(v.expected, 0)}")
+    if v.matches:
+        console.print("[green]✓ 相符[/]（差 1 元以內是四捨五入）")
+        return
+    sign = "多" if v.diff > 0 else "少"
+    console.print(f"[yellow]✗ 薪資單比工具{sign} NT$ {money(abs(v.diff), 0)}[/]")
+    if v.findings:
+        console.print("可能的原因（每個都是單獨一個假設，換了之後剛好對上）：")
+        for f in v.findings:
+            console.print(f"  • {f.label} → 工具會算出 NT$ {money(f.amount, 0)}")
+        console.print("[dim]確認原因後，到設定檔改成公司實際的級距或人數，之後的畫面就會跟薪資單一致。[/]")
+    else:
+        console.print("找不到單一原因。薪資單比較多，常見是獎金、津貼、加班費；比較少，常見是福利金、所得稅扣繳、"
+                      "遲到曠職。這些工具沒有計算。" if v.diff > 0 else
+                      "找不到單一原因。薪資單比較少，常見是福利金、所得稅扣繳、遲到曠職、借支；"
+                      "也可能是勞保、健保級距不同，用 [bold]paytick breakdown[/] 對照薪資單上的各項扣款。")
+    for w in v.model.warnings:
+        console.print(f"[yellow]⚠ {w}[/]")
 
 
 @app.command()

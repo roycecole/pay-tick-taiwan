@@ -136,6 +136,7 @@ paytick
 
 ```bash
 paytick breakdown                                    # 看薪水怎麼扣：勞保、健保、勞退、日薪、時薪、秒薪
+paytick verify 28887                                 # 薪資單對帳：跟上個月的薪資單實領比對（--month 2026-11 指定月份）
 paytick goals add 日本旅行 50000 --percent 20 --icon ✈️   # 每天實領存 20% 去日本
 paytick --at "2026-12-31 17:59:50"                    # 用指定時間試算（看看跨年下班的瞬間）
 paytick --mini --marquee fish                         # 迷你模式 + 魚群跑馬燈
@@ -192,6 +193,7 @@ Remove-Item -Recurse -Force "$env:APPDATA\paytick"
 | `paytick --once` | 只輸出一次畫面 |
 | `paytick --at "2026-11-27 14:30:00" --once` | 以指定時間試算 |
 | `paytick breakdown` | 扣除明細、請假扣薪、本月預期實領與日薪、時薪、秒薪 |
+| `paytick verify 金額` | 薪資單對帳：金額是薪資單上的實領（預設上個月，`--month YYYY-MM` 指定）。相符顯示 ✓；對不上會列出可能的原因，例如公司沒扣某一項、級距或眷屬人數不同、請假沒扣、差整天日薪或整小時 |
 | `paytick week` / `paytick year` | 印出週檢視／年檢視 |
 | `paytick goals` | 存錢目標進度與預計達成日 |
 | `paytick goals add 日本旅行 50000 -p 20 --icon ✈️` | 新增存錢目標（`--saved` 已存、`--since` 起算日） |

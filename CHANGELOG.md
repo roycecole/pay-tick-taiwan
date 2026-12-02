@@ -1,5 +1,9 @@
 # 更新紀錄 / Changelog
 
+## 未發布 / Unreleased
+
+- 新增：`paytick verify 金額` 薪資單對帳。跟工具算的實領比對，相符顯示 ✓；對不上時列出可能的原因（公司沒扣某一項、級距或眷屬人數不同、請假沒扣薪、差整天日薪或整小時）/ New: `paytick verify AMOUNT` checks a payslip against the tool's take-home figure and, when they differ, lists likely causes (a skipped deduction, a different bracket or number of dependents, leave not deducted, a gap of whole days or hours)
+
 ## 0.1.1 — 2026-12-01
 
 - 新增：儀表板多一行「上月實領」，列出用同一份設定算出的上個月實領金額（含上月請假），可以跟薪資單對照；上個月還沒到職就不顯示 / New: a "last month" row on the dashboard shows last month's take-home pay from the same settings, including leave, to check against your payslip; hidden if you hadn't started yet
