@@ -36,6 +36,8 @@ jobs:
       - run: python -m pip install .
       - name: Regenerate terminal screenshots and copy the example config
         run: python scripts/site/screenshots.py
+      - name: Fetch the in-browser Python for the web app (Pyodide and wheels into site/py/)
+        run: scripts/site/fetch_pyodide.sh python
       - name: Stamp the service worker with this commit (new deploys refresh the offline cache)
         run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/" site/sw.js
       - uses: actions/configure-pages@v5

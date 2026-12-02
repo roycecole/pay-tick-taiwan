@@ -31,6 +31,7 @@ from .move import MoveCoach
 from .ui import breakdown as render_breakdown
 from .treats import TreatLadder
 from . import HOMEPAGE
+from .session import goal_book, last_month
 from .ui import Dashboard, Fx, dashboard, money
 from .workcal import HOLIDAY_RULES, WorkCalendar
 
@@ -105,22 +106,8 @@ def _peak_memory_mb() -> float | None:
     return peak / 1048576 if sys.platform == "darwin" else peak / 1024
 
 
-def _last_month(cfg, cal, model, leaves):
-    """上個月的 PayModel（儀表板的「上月實領」用）。上個月還沒到職就回傳 None。"""
-    y, m = (model.year, model.month - 1) if model.month > 1 else (model.year - 1, 12)
-    if cfg.start_date and (cfg.start_date.year, cfg.start_date.month) > (y, m):
-        return None
-    try:
-        return build_model(cfg, cal, y, m, leaves)
-    except (RuntimeError, ValueError):  # 上個月的資料檔有問題：不顯示這一行就好，不影響儀表板
-        return None
-
-
-def _goal_book(cfg, cal, leaves, force: bool = False) -> GoalBook | None:
-    """建立存錢目標簿。設定關閉或沒有目標時回傳 None（force=True：目標檢視一律要有）。"""
-    if not cfg.goals or not (cfg.goals_enabled or force):
-        return None
-    return GoalBook(cfg.goals, lambda y, m: build_model(cfg, cal, y, m, leaves))
+_last_month = last_month  # 共用的實作放在 session.py（網頁版也要用）
+_goal_book = goal_book
 
 
 def _remember(cfg, key: str, value) -> None:

@@ -1,0 +1,75 @@
+/* 網頁版（app.html）專用樣式。顏色、字型都沿用 style.css 的變數，深色模式自動跟著換。 */
+
+.webapp main { padding: 28px 0 24px; }
+.webapp h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; margin: 0 0 12px; }
+.muted { color: var(--muted); }
+
+/* ---- 第一次：三種開始方式 ---- */
+.start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.card.start {
+  display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit;
+  text-decoration: none; cursor: pointer; transition: transform .12s, border-color .12s;
+}
+.card.start:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card.start b { font-size: 20px; }
+.card.start span { color: var(--muted); font-size: 15px; }
+.loading { display: grid; gap: 14px; max-width: 560px; margin-inline: auto; }
+.loading progress { width: 100%; height: 12px; accent-color: var(--accent); }
+
+/* ---- 儀表板 ---- */
+.head { background: var(--term-bg); color: var(--term-text); border-color: transparent; display: grid; gap: 6px; margin-bottom: 16px; }
+.head .clock { font: 600 clamp(20px, 5vw, 30px)/1.2 var(--mono); letter-spacing: .02em; }
+.status-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-weight: 600; }
+.head .muted { color: var(--term-dim); font-weight: 400; }
+.stream { font-family: var(--mono); color: var(--accent); min-height: 1.6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+.g { padding: 16px 20px; }
+.g h2 { font-size: 14px; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.g dl { margin: 0; display: grid; gap: 2px; }
+.row { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row dt { color: var(--muted); font-size: 14px; }
+.row dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; min-width: 0; }
+.row .v { font: 600 17px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.row .n { color: var(--muted); font-size: 13px; }
+.row .v { white-space: nowrap; }
+.meter { flex: 1 1 100%; align-self: center; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--money); transition: width .2s linear; }
+.g-treat .meter i { background: var(--accent); }
+
+/* 賺多少：每秒賺與今日累積是重點，放大並用進帳綠 */
+.g-money .row:nth-child(1) .v, .g-money .row:nth-child(2) .v { font-size: 22px; color: var(--money); }
+.row.ding .v { color: var(--accent); }
+body.working .g-money .row:nth-child(1) .v { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { body.working .g-money .row:nth-child(1) .v { animation: none; } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
+.toolbar .btn { font-size: 15px; padding: 9px 16px; text-decoration: none; }
+.btn.danger { color: #dc2626; }
+.privacy { margin: 6px 0 0; }
+
+/* ---- 對話框 ---- */
+dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); padding: 0; width: min(520px, 100% - 24px); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dlg { padding: 22px; display: grid; gap: 14px; }
+.dlg h2 { margin: 0; font-size: 20px; }
+.dlg h3 { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.dlg-fields { display: grid; gap: 12px; }
+.dlg-fields label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.dlg-fields input, .dlg-fields select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.dlg-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.leave-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.link { font: inherit; border: 0; background: none; color: #dc2626; cursor: pointer; padding: 2px 6px; }
+.verify-result { display: grid; gap: 6px; }
+.verify-result p { margin: 0; }
+.kv { width: 100%; border-collapse: collapse; }
+.kv th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 0; }
+.kv td { text-align: right; font: 600 16px var(--mono); padding: 6px 0; }
+.kv tr + tr { border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .start-grid, .groups { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 5.5em 1fr; }
+}

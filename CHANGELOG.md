@@ -1,5 +1,9 @@
 # 更新紀錄 / Changelog
 
+## 未發布 / Unreleased
+
+- 新增：網頁版 https://paytick.shyetech.com/app.html ，不用下載直接在瀏覽器使用。在瀏覽器裡執行跟程式版同一份 Python（Pyodide），數字完全一樣；有即時薪水與倒數、戰利品、存錢目標、久坐提醒、請假、扣除明細、薪資單對帳。設定只存在你的瀏覽器，第一次載入後離線也能用。設定檔產生器多了「開始使用網頁版」。網站內容一併更新 / New: a web app at https://paytick.shyetech.com/app.html, nothing to download. It runs the same Python as the app in your browser (Pyodide), so numbers are identical; live pay and countdowns, treats, savings goals, move reminders, leave, breakdown and payslip check. Settings stay in your browser and it works offline after the first load. The config builder gets a "Start using the web app" button, and the website content is updated
+
 ## 0.1.2 — 2026-12-02
 
 - 新增：雙擊版，不用裝 Python、不需要網路。Windows 的 `PayTick.exe`、Mac 的 `PayTick.app`（Apple 晶片與 Intel）；第一次執行會問問題建立設定，之後按兩下就是儀表板，出錯時視窗會停住讓你看訊息。原本的離線安裝包保留，給想用 pip 或改程式的人 / New: double-click apps with no Python and no internet needed — `PayTick.exe` for Windows and `PayTick.app` for Mac (Apple silicon and Intel). The first run asks questions to create your settings, after that a double-click opens the dashboard, and errors keep the window open so you can read them. The offline packages stay for people who want pip or to modify the code

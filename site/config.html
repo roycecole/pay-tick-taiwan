@@ -28,6 +28,7 @@
       <a class="brand" href="./">💰 PayTick <span class="zh">薪秒跳</span></a>
       <nav class="links" aria-label="主要選單">
         <a href="./#features"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="app.html"><span class="zh">網頁版</span><span class="en">Web app</span></a>
         <a href="./#download"><span class="zh">下載</span><span class="en">Download</span></a>
         <a href="config.html" aria-current="page"><span class="zh">設定檔</span><span class="en">Config</span></a>
       </nav>
@@ -48,8 +49,8 @@
         <span class="en">Fill in the fields and download a <code>config.toml</code> for PayTick, or open an existing config to edit it. It covers the same settings as <code>paytick config</code>.</span>
       </p>
       <p class="privacy-note">🔒
-        <span class="zh">全部在你的瀏覽器裡處理：開啟的檔案與填寫的薪資不會上傳到任何地方，關掉頁面就清除。</span>
-        <span class="en">Everything happens in your browser: files you open and the pay you enter are never uploaded anywhere, and are cleared when you close the page.</span>
+        <span class="zh">全部在你的瀏覽器裡處理：開啟的檔案與填寫的薪資不會上傳到任何地方；只有按「開始使用網頁版」才會存在這個瀏覽器，給網頁版用。</span>
+        <span class="en">Everything happens in your browser: files you open and the pay you enter are never uploaded anywhere. Only "Start using the web app" saves them in this browser, for the web app.</span>
       </p>
     </header>
 
@@ -293,7 +294,8 @@
           <p class="status" data-status role="status" aria-live="polite"></p>
           <ul class="errors" data-errors></ul>
           <div class="out-buttons">
-            <button type="button" class="btn primary" data-download>⬇ <span class="zh">下載 config.toml</span><span class="en">Download config.toml</span></button>
+            <button type="button" class="btn ghost" data-download>⬇ <span class="zh">下載 config.toml</span><span class="en">Download config.toml</span></button>
+            <button type="button" class="btn primary" data-start>▶ <span class="zh">開始使用網頁版</span><span class="en">Start using the web app</span></button>
             <button type="button" class="btn ghost" data-copy><span class="zh">複製</span><span class="en">Copy</span></button>
           </div>
           <details class="where" open>

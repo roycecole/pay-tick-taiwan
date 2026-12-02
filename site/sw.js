@@ -5,7 +5,8 @@
 const BUILD = "__BUILD__";
 const CACHE = `paytick-${BUILD}`;
 const CORE = [
-  "./", "index.html", "config.html", "style.css", "common.js", "app.js", "config.js", "paytick-config.js",
+  "./", "index.html", "config.html", "app.html", "style.css", "webapp.css", "common.js", "app.js", "config.js",
+  "webapp.js", "paytick-config.js",
   "manifest.webmanifest", "config.example.toml", "og.png", "robots.txt", "sitemap.xml",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png",
   "img/dashboard.svg", "img/mini.svg", "img/week.svg", "img/goals.svg", "img/hourly.svg", "img/shift.svg",
@@ -21,9 +22,25 @@ self.addEventListener("activate", (e) => {
     .then(() => self.clients.claim()));
 });
 
+// 網頁版的 Python 執行環境（py/，約 14 MB）：很少變，所以放在另一個快取，換版本時不重抓；
+// Pyodide 本體用「有快取就直接用」，只有 paytick 自己的 wheel 與 manifest 每次在背景更新。
+const ENGINE = "engine-v1";
+const ENGINE_FRESH = /\/py\/(manifest\.json|wheels\/paytick-)/;
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return; // 只處理自己網站的檔案
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin) return; // 只處理自己網站的檔案
+  if (url.pathname.includes("/py/")) {
+    e.respondWith(caches.open(ENGINE).then(async (cache) => {
+      const cached = await cache.match(req);
+      const fetchIt = () => fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; });
+      if (!cached) return fetchIt();
+      if (ENGINE_FRESH.test(url.pathname)) fetchIt().catch(() => {}); // 背景更新，下次用新的
+      return cached;
+    }));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const cached = await cache.match(req, { ignoreSearch: req.mode === "navigate" });
     const fresh = fetch(req).then((res) => {

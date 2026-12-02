@@ -1,7 +1,7 @@
 // 設定檔產生器：表單 ⇄ 設定物件 ⇄ TOML。
 // 讀寫與檢查的規則都在 paytick-config.js（跟 Python 的 config.py 一致，有測試保證）；
 // 這個檔案只負責畫面：把表單讀成設定、把設定填回表單、顯示錯誤、下載與開啟檔案。
-// 所有資料只在這個分頁的記憶體裡，不會送出，也不存進瀏覽器。
+// 所有資料只在這個分頁的記憶體裡，不會送出；只有按「開始使用網頁版」才會存進這個瀏覽器（給網頁版用）。
 import {
   DEFAULT_TREATS, TomlError, WEEKDAYS, defaults, normalize, parseToml, renderToml, unknownKeys, validate,
 } from "./paytick-config.js";
@@ -175,6 +175,7 @@ function render() {
     : T("✓ 可以給 PayTick 使用了", "✓ Ready for PayTick");
   $("[data-download]").disabled = errors.length > 0;
   $("[data-copy]").disabled = errors.length > 0;
+  $("[data-start]").disabled = errors.length > 0;
 }
 
 function notice(msg, kind = "info") {
@@ -261,3 +262,21 @@ $("[data-copy]").addEventListener("click", async (e) => {
 
 window.PayTick.onLang(() => render());
 fillForm(defaults());
+
+// ---------- 交給網頁版：存進這個瀏覽器，再開啟 app.html ----------
+const STORE_KEY = "paytick-config-toml";
+$("[data-start]").addEventListener("click", () => {
+  try {
+    localStorage.setItem(STORE_KEY, current.toml);
+  } catch {
+    notice(T("這個瀏覽器不讓網站儲存資料（私密瀏覽？），請改用下載。", "This browser won't let the site store data (private mode?). Use download instead."), "bad");
+    return;
+  }
+  location.href = "app.html";
+});
+// 從網頁版按「修改設定」進來（?edit=1）：把已存的設定載回表單
+if (new URLSearchParams(location.search).has("edit")) {
+  let saved = null;
+  try { saved = localStorage.getItem(STORE_KEY); } catch { /* 讀不到就維持預設值 */ }
+  if (saved) loadText(saved, T("網頁版目前的設定", "the web app's current settings"));
+}

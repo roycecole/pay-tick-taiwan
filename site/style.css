@@ -176,6 +176,11 @@ h3 { font-size: 17px; margin: 10px 0 6px; }
 }
 .shot figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 14px; }
 
+/* ---- 網頁版介紹 ---- */
+.checks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; max-width: 46em; }
+.checks li { padding-left: 1.6em; position: relative; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--money); font-weight: 700; }
+
 /* ---- 下載 ---- */
 .downloads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
 .downloads.three { grid-template-columns: repeat(3, 1fr); }

@@ -30,11 +30,13 @@
     "@type": "SoftwareApplication",
     "name": "PayTick 薪秒跳",
     "alternateName": "PayTick",
-    "description": "在終端機即時顯示上班賺了多少錢：依台灣勞健保、勞退扣除後的實領，換算成每秒薪水。支援月薪與時薪、請假、加班、夜班，完全離線。",
+    "description": "即時顯示上班賺了多少錢：依台灣勞健保、勞退扣除後的實領，換算成每秒薪水。可以直接在瀏覽器使用，也有 Windows、Mac 雙擊版與終端機版。支援月薪與時薪、請假、加班、夜班、薪資單對帳，可離線使用。",
     "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Windows, macOS, Linux",
+    "operatingSystem": "Web browser, Windows, macOS, Linux",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
     "inLanguage": ["zh-Hant", "en"],
     "url": "https://paytick.shyetech.com/",
+    "installUrl": "https://paytick.shyetech.com/app.html",
     "downloadUrl": "https://github.com/roycecole/pay-tick-taiwan/releases/latest",
     "codeRepository": "https://github.com/roycecole/pay-tick-taiwan",
     "license": "https://opensource.org/licenses/MIT",
@@ -53,6 +55,7 @@
       <nav class="links" aria-label="主要選單 / Main">
         <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
         <a href="#screens"><span class="zh">畫面</span><span class="en">Screens</span></a>
+        <a href="app.html"><span class="zh">網頁版</span><span class="en">Web app</span></a>
         <a href="#download"><span class="zh">下載</span><span class="en">Download</span></a>
         <a href="config.html"><span class="zh">設定檔</span><span class="en">Config</span></a>
       </nav>
@@ -75,19 +78,22 @@
           <span class="en">Watch your pay<br>tick up, every second.</span>
         </h1>
         <p class="lead">
-          <span class="zh">PayTick 依台灣勞保、就保、健保、勞退自提扣除後的實領，換算成每秒薪水，在終端機一毫秒一毫秒往上跳。順便告訴你離下班、放假、發薪還有多久。</span>
-          <span class="en">PayTick takes your take-home pay after Taiwan's labour, employment and health insurance and pension contributions, turns it into a per-second rate, and ticks it up millisecond by millisecond in your terminal — with countdowns to clocking off, the weekend and payday.</span>
+          <span class="zh">PayTick 依台灣勞保、就保、健保、勞退自提扣除後的實領，換算成每秒薪水，在瀏覽器或終端機裡一毫秒一毫秒往上跳。順便告訴你離下班、放假、發薪還有多久。</span>
+          <span class="en">PayTick takes your take-home pay after Taiwan's labour, employment and health insurance and pension contributions, turns it into a per-second rate, and ticks it up millisecond by millisecond in your browser or terminal — with countdowns to clocking off, the weekend and payday.</span>
         </p>
         <div class="cta">
-          <a class="btn primary" href="#download" data-os-button>
+          <a class="btn primary" href="app.html">
+            <span class="zh">直接在瀏覽器使用</span><span class="en">Use it in your browser</span>
+          </a>
+          <a class="btn ghost" href="#download" data-os-button>
             <span class="zh">下載</span><span class="en">Download</span>
             <span class="os-name" data-os-name></span>
           </a>
           <a class="btn ghost" href="config.html"><span class="zh">線上產生設定檔</span><span class="en">Build your config online</span></a>
         </div>
         <p class="fine">
-          <span class="zh">免費、開放原始碼（MIT）· Windows／macOS／Linux · 不需要網路</span>
-          <span class="en">Free and open source (MIT) · Windows/macOS/Linux · no internet needed</span>
+          <span class="zh">免費、開放原始碼（MIT）· 網頁版／Windows／macOS／Linux · 資料不離開你的電腦</span>
+          <span class="en">Free and open source (MIT) · Web/Windows/macOS/Linux · your data never leaves your computer</span>
         </p>
       </div>
 
@@ -148,6 +154,15 @@
           <article class="card"><b>🧍</b>
             <h3><span class="zh">久坐提醒</span><span class="en">Move reminders</span></h3>
             <p><span class="zh">每坐 50 分鐘提醒起來動一動，附伸展建議；午休、下班自動歸零。</span><span class="en">A nudge with a stretch tip every 50 minutes of sitting; resets at lunch and after work.</span></p></article>
+          <article class="card"><b>🌐</b>
+            <h3><span class="zh">網頁版</span><span class="en">Web app</span></h3>
+            <p><span class="zh">不用下載，打開網頁就能用；跟程式版同一份計算，資料只存在你的瀏覽器，載入後離線也能開。</span><span class="en">Nothing to download: open the page and go. Same calculation as the app, data stays in your browser, and it works offline once loaded.</span></p></article>
+          <article class="card"><b>🧾</b>
+            <h3><span class="zh">薪資單對帳</span><span class="en">Payslip check</span></h3>
+            <p><span class="zh">輸入薪資單上的實領金額，對不上時列出可能的原因：公司沒扣某一項、級距或眷屬人數不同、請假沒扣。</span><span class="en">Enter the take-home pay on your payslip; if it differs, likely causes are listed — a skipped deduction, a different bracket or dependents, leave not deducted.</span></p></article>
+          <article class="card"><b>🖱️</b>
+            <h3><span class="zh">雙擊就能用</span><span class="en">Double-click apps</span></h3>
+            <p><span class="zh">Windows 的 PayTick.exe、Mac 的 PayTick.app，不用裝 Python、不需要網路，按兩下就開。</span><span class="en">PayTick.exe for Windows and PayTick.app for Mac: no Python, no internet, just double-click.</span></p></article>
           <article class="card"><b>✨</b>
             <h3><span class="zh">好玩的</span><span class="en">Fun extras</span></h3>
             <p><span class="zh">8 種跑馬燈、迷你模式、吉利數字與 13:14 彩蛋，還有一個秘技。</span><span class="en">8 marquee styles, a mini mode, lucky-number easter eggs, and a secret code.</span></p></article>
@@ -174,6 +189,21 @@
     </section>
 
     <!-- ===== 下載 ===== -->
+    <!-- ===== 網頁版 ===== -->
+    <section id="webapp" class="wrap" aria-labelledby="webapp-title">
+      <h2 id="webapp-title"><span class="zh">不想下載？直接在瀏覽器用</span><span class="en">Rather not download? Use it in the browser</span></h2>
+      <p class="section-lead">
+        <span class="zh">網頁版在你的瀏覽器裡執行跟程式版同一份 Python 計算，所以勞健保扣除、時薪加班、請假、行事曆的結果完全一樣。</span>
+        <span class="en">The web app runs the very same Python calculation as the app in your browser, so insurance deductions, hourly overtime, leave and the holiday calendar come out identical.</span>
+      </p>
+      <ul class="checks">
+        <li><span class="zh"><b>資料只在你的瀏覽器：</b>設定、請假、簽到存在這個瀏覽器，不會上傳；想換電腦就匯出 config.toml。</span><span class="en"><b>Data stays in your browser:</b> settings, leave and check-ins live in this browser and are never uploaded; export config.toml to move computers.</span></li>
+        <li><span class="zh"><b>第一次要等幾秒：</b>要下載約 14 MB 的計算引擎，之後從快取讀取，離線也能開，還能加到手機主畫面。</span><span class="en"><b>First load takes a few seconds:</b> it downloads about 14 MB for the engine, then it comes from the cache, works offline, and can be added to your phone's home screen.</span></li>
+        <li><span class="zh"><b>目前有：</b>即時薪水與倒數、戰利品、存錢目標、久坐提醒、請假、扣除明細、薪資單對帳。週／年檢視與迷你模式還在程式版。</span><span class="en"><b>Available now:</b> live pay and countdowns, treats, savings goals, move reminders, leave, breakdown and payslip check. Week/year views and mini mode are still app-only. The dashboard text is Chinese only for now.</span></li>
+      </ul>
+      <p class="center"><a class="btn primary" href="app.html"><span class="zh">開啟網頁版</span><span class="en">Open the web app</span></a></p>
+    </section>
+
     <section id="download" class="band" aria-labelledby="download-title">
       <div class="wrap">
         <h2 id="download-title"><span class="zh">下載</span><span class="en">Download</span></h2>
@@ -246,7 +276,7 @@
       <div class="start">
         <div class="step"><span class="num">1</span>
           <h3><span class="zh">安裝</span><span class="en">Install</span></h3>
-          <p><span class="zh">用上面的安裝包，或從原始碼：</span><span class="en">Use a package above, or from source:</span></p>
+          <p><span class="zh">最簡單：用網頁版，或下載雙擊版。想用指令也可以從原始碼：</span><span class="en">Easiest: use the web app or download a double-click app. Or from source, if you like commands:</span></p>
           <pre><code>git clone <span data-repo-text>&lt;repo&gt;</span>
 cd PayTickForTaiwan
 python3 -m venv .venv
@@ -276,7 +306,7 @@ python3 -m venv .venv
       <div class="wrap privacy">
         <div><b>🔒</b>
           <h3><span class="zh">薪水只留在你的電腦</span><span class="en">Your pay stays on your computer</span></h3>
-          <p><span class="zh">PayTick 執行時完全不連網、不收集任何資料。設定檔只有你自己能讀寫。</span><span class="en">PayTick never connects to the internet and collects nothing. Your config file is readable only by you.</span></p></div>
+          <p><span class="zh">PayTick 程式版執行時完全不連網、不收集任何資料；網頁版也在你的瀏覽器裡計算，設定只存在你的瀏覽器。</span><span class="en">The app never connects to the internet and collects nothing; the web app also calculates in your browser and keeps your settings only there.</span></p></div>
         <div><b>📦</b>
           <h3><span class="zh">離線也能裝</span><span class="en">Installs offline</span></h3>
           <p><span class="zh">費率、國定假日、時區資料都內建；安裝包帶到沒有網路的電腦也能用。</span><span class="en">Rates, holidays and time zones are built in; the packages work on machines with no internet.</span></p></div>

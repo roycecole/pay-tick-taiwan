@@ -69,7 +69,16 @@ Per-second     = hourly rate ÷ 3600
 
 ### 1. Install
 
-Pick one way to install:
+Pick one way to use it:
+
+**0. Web app (nothing to install or download)**
+
+Open <https://paytick.shyetech.com/app.html>, create your settings with the form (or open your `config.toml`, or try the example), and you get the same dashboard as the app.
+
+- The calculation runs in your browser using **the very same Python** as the app (through [Pyodide](https://pyodide.org/)), so insurance deductions, hourly overtime, leave and the holiday calendar come out identical.
+- Your settings, leave and check-ins stay in this browser (localStorage) and are never uploaded. To move to another computer, press "Export config" and take the `config.toml` with you.
+- The first visit downloads about 14 MB for the engine; after that it comes from the cache, works offline, and can be added to a phone's home screen.
+- Available now: live pay and countdowns, treats, savings goals, move reminders, leave, breakdown and payslip check. Week/year views and mini mode are still app-only, and the dashboard text is Chinese only for now.
 
 **A. Double-click app (easiest: no Python, no internet)**
 
@@ -641,6 +650,21 @@ The zips are written to `dist/offline/paytick-<system>.zip`, and each one suppor
 - The per-second rate is for display only and must not be used to calculate overtime pay or employment entitlements.
 
 ---
+
+## How the web app works
+
+The web app (`site/app.html`) isn't a second implementation in JavaScript; it runs the same Python in your browser:
+
+- `paytick/web.py` is the browser-facing interface (`WebApp`): it takes the settings, leave and check-ins as text and returns a JSON blob per frame for the page to draw. It doesn't depend on typer and never touches files.
+- `site/webapp.js` only draws the page; the Python runs under [Pyodide](https://pyodide.org/) (Python on WebAssembly).
+- Pyodide and the paytick wheel aren't committed: `scripts/site/fetch_pyodide.sh` downloads them into `site/py/`, and `pages.yml` runs it on deploy. To preview locally:
+
+```bash
+scripts/site/fetch_pyodide.sh .venv/bin/python   # creates site/py/ (about 14 MB, git-ignored)
+python3 -m http.server 8765 --directory site     # then open http://localhost:8765/app.html
+```
+
+- Add `?at=2026-11-27T14:30:00+08:00` to the URL to pretend it's that time (for demos and tests); the clock keeps running from there.
 
 ## Development
 

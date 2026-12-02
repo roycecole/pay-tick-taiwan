@@ -1,7 +1,7 @@
 {
   "name": "PayTick 薪秒跳",
   "short_name": "PayTick",
-  "description": "在終端機即時顯示上班賺了多少錢；這裡可以產生 PayTick 的設定檔，離線也能用。",
+  "description": "即時顯示上班賺了多少錢：直接在瀏覽器使用，也能產生設定檔，離線也能用。",
   "lang": "zh-Hant",
   "dir": "ltr",
   "start_url": "./?source=pwa",
@@ -17,6 +17,7 @@
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
+    { "name": "網頁版", "short_name": "網頁版", "url": "./app.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "設定檔產生器", "short_name": "設定檔", "url": "./config.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

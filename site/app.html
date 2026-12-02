@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網頁版 · PayTick 薪秒跳</title>
+  <meta name="description" content="不用下載：直接在瀏覽器使用 PayTick 薪秒跳。薪水每秒跳、本月累積、發薪倒數、請假、薪資單對帳，資料只存在你的瀏覽器，也能離線使用。">
+  <link rel="canonical" href="https://paytick.shyetech.com/app.html">
+  <meta name="repo" content="https://github.com/roycecole/pay-tick-taiwan">
+  <meta name="theme-color" content="#1e1f1c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PayTick 薪秒跳">
+  <meta property="og:title" content="PayTick 網頁版：不用下載，直接看薪水一秒一秒跳">
+  <meta property="og:description" content="在瀏覽器裡執行跟程式版一樣的計算，資料只存在你的瀏覽器，離線也能用。">
+  <meta property="og:url" content="https://paytick.shyetech.com/app.html">
+  <meta property="og:image" content="https://paytick.shyetech.com/og.png">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="webapp.css">
+</head>
+<body class="webapp">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">💰 PayTick <span class="zh">薪秒跳</span></a>
+      <nav class="links" aria-label="主要選單">
+        <a href="./#features"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="app.html" aria-current="page"><span class="zh">網頁版</span><span class="en">Web app</span></a>
+        <a href="./#download"><span class="zh">下載</span><span class="en">Download</span></a>
+        <a href="config.html"><span class="zh">設定檔</span><span class="en">Config</span></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang" type="button" aria-label="切換語言 / Switch language">
+          <span class="zh">English</span><span class="en">中文</span>
+        </button>
+        <a class="gh" data-repo-link href="#">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 第一次：還沒有設定 -->
+    <section id="welcome" hidden aria-labelledby="welcome-title">
+      <h1 id="welcome-title"><span class="zh">網頁版：不用下載，直接用</span><span class="en">Web app: nothing to download</span></h1>
+      <p class="lead">
+        <span class="zh">跟程式版用同一份計算（勞健保扣除、時薪加班、請假、行事曆）。設定與請假只存在這個瀏覽器，不會上傳；載入後也能離線使用。</span>
+        <span class="en">The same calculation as the desktop app (insurance deductions, hourly overtime, leave, holiday calendar). Your settings and leave stay in this browser and are never uploaded; after the first load it works offline too.</span>
+      </p>
+      <div class="start-grid">
+        <a class="card start" href="config.html?then=app">
+          <b>📝 <span class="zh">用表單建立設定</span><span class="en">Fill in a form</span></b>
+          <span class="zh">填月薪（或時薪）和上下班時間，按「開始使用」。</span>
+          <span class="en">Enter your pay and hours, then press "Start".</span>
+        </a>
+        <label class="card start">
+          <input type="file" accept=".toml,text/plain" data-open hidden>
+          <b>📂 <span class="zh">開啟 config.toml</span><span class="en">Open a config.toml</span></b>
+          <span class="zh">已經有程式版的設定檔？選它就能接著用。</span>
+          <span class="en">Already use the desktop app? Pick its config file.</span>
+        </label>
+        <button class="card start" type="button" data-example>
+          <b>🎮 <span class="zh">先用範例看看</span><span class="en">Try the example</span></b>
+          <span class="zh">月薪 40,000 的範例，之後可以改成你的。</span>
+          <span class="en">A NT$40,000 monthly example you can change later.</span>
+        </button>
+      </div>
+      <p class="notice bad" data-welcome-error role="alert" hidden></p>
+    </section>
+
+    <!-- 載入 Python -->
+    <section id="loading" hidden aria-live="polite">
+      <div class="card loading">
+        <b>⏳ <span class="zh">正在準備計算引擎…</span><span class="en">Getting the engine ready…</span></b>
+        <progress data-progress max="100" value="5"></progress>
+        <p data-loading-note class="fine">
+          <span class="zh">第一次要下載約 14 MB（Python 直接在瀏覽器裡執行），之後從快取讀取，離線也能開。</span>
+          <span class="en">The first visit downloads about 14 MB (Python runs right in your browser); after that it comes from the cache and works offline.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 儀表板 -->
+    <section id="dash" hidden aria-label="儀表板">
+      <div class="card head">
+        <div class="clock" data-clock aria-live="off"></div>
+        <div class="status-row"><span data-status></span><span class="muted" data-sched></span></div>
+        <div class="stream" data-stream aria-hidden="true"></div>
+      </div>
+      <p class="notice warn" data-warn role="status" hidden></p>
+      <div class="groups" data-groups></div>
+
+      <div class="toolbar" role="toolbar" aria-label="操作">
+        <button type="button" class="btn ghost" data-act="moved">👍 <span class="zh">我動過了</span><span class="en">I moved</span></button>
+        <button type="button" class="btn ghost" data-act="leave">🌴 <span class="zh">請假</span><span class="en">Leave</span></button>
+        <button type="button" class="btn ghost" data-act="verify">🧾 <span class="zh">薪資單對帳</span><span class="en">Check payslip</span></button>
+        <button type="button" class="btn ghost" data-act="breakdown">📊 <span class="zh">扣除明細</span><span class="en">Breakdown</span></button>
+        <a class="btn ghost" href="config.html?edit=1">⚙ <span class="zh">修改設定</span><span class="en">Edit settings</span></a>
+        <button type="button" class="btn ghost" data-act="export">⬇ <span class="zh">匯出設定</span><span class="en">Export config</span></button>
+        <button type="button" class="btn ghost danger" data-act="reset">🗑 <span class="zh">清除這個瀏覽器的資料</span><span class="en">Clear data in this browser</span></button>
+      </div>
+      <p class="fine privacy"><span class="zh">🔒 全部在你的瀏覽器裡計算。畫面上的文字目前只有中文。</span><span class="en">🔒 Everything is calculated in your browser. The dashboard text is Chinese only for now.</span></p>
+    </section>
+
+    <!-- 請假 -->
+    <dialog id="dlg-leave" aria-labelledby="dlg-leave-title">
+      <form method="dialog" class="dlg">
+        <h2 id="dlg-leave-title"><span class="zh">請假</span><span class="en">Leave</span></h2>
+        <div class="dlg-fields">
+          <label><span class="zh">日期</span><span class="en">Date</span><input type="date" data-leave-date required></label>
+          <label><span class="zh">假別</span><span class="en">Type</span>
+            <select data-leave-kind><option>特休</option><option>事假</option><option>病假</option><option>公假</option></select></label>
+          <label><span class="zh">時段</span><span class="en">Part</span>
+            <select data-leave-part><option>全天</option><option>上午</option><option>下午</option></select></label>
+        </div>
+        <div class="dlg-buttons">
+          <button type="button" class="btn primary" data-leave-save><span class="zh">加入</span><span class="en">Add</span></button>
+          <button type="button" class="btn ghost" data-leave-remove><span class="zh">取消這天的假</span><span class="en">Remove this day</span></button>
+        </div>
+        <h3><span class="zh">已請的假</span><span class="en">Booked leave</span></h3>
+        <ul class="leave-list" data-leave-list></ul>
+        <div class="dlg-buttons"><button class="btn ghost" value="close"><span class="zh">關閉</span><span class="en">Close</span></button></div>
+      </form>
+    </dialog>
+
+    <!-- 對帳 -->
+    <dialog id="dlg-verify" aria-labelledby="dlg-verify-title">
+      <form method="dialog" class="dlg">
+        <h2 id="dlg-verify-title"><span class="zh">薪資單對帳</span><span class="en">Check a payslip</span></h2>
+        <p class="fine"><span class="zh">輸入薪資單上的實領金額，跟這裡算的比對；對不上會列出可能的原因。</span><span class="en">Enter the take-home pay on your payslip; if it differs, likely causes are listed.</span></p>
+        <div class="dlg-fields">
+          <label><span class="zh">實領金額</span><span class="en">Take-home pay</span><input type="number" inputmode="decimal" min="0" step="1" data-verify-amount></label>
+          <label><span class="zh">月份</span><span class="en">Month</span><input type="month" data-verify-month></label>
+        </div>
+        <div class="dlg-buttons"><button type="button" class="btn primary" data-verify-go><span class="zh">對帳</span><span class="en">Check</span></button></div>
+        <div class="verify-result" data-verify-result role="status"></div>
+        <div class="dlg-buttons"><button class="btn ghost" value="close"><span class="zh">關閉</span><span class="en">Close</span></button></div>
+      </form>
+    </dialog>
+
+    <!-- 明細 -->
+    <dialog id="dlg-breakdown" aria-labelledby="dlg-breakdown-title">
+      <form method="dialog" class="dlg">
+        <h2 id="dlg-breakdown-title"><span class="zh">本月扣除明細</span><span class="en">This month's breakdown</span></h2>
+        <table class="kv" data-breakdown></table>
+        <div class="dlg-buttons"><button class="btn ghost" value="close"><span class="zh">關閉</span><span class="en">Close</span></button></div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="wrap">
+      <p class="fine">PayTick 薪秒跳 · MIT · <a href="https://paytick.shyetech.com/">paytick.shyetech.com</a></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script type="module" src="webapp.js"></script>
+</body>
+</html>

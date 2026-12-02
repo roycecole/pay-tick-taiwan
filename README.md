@@ -9,7 +9,7 @@
 上班時一毫秒一毫秒往上跳；也算發薪日倒數、放假倒數、請假扣薪、存錢目標，順便提醒你起來動一動。
 
 > 🌐 **線上試用與下載：<https://paytick.shyetech.com/>**
-> 看即時示範、下載 Windows／macOS／Linux 離線安裝包，或直接在網頁上產生設定檔。
+> **不用下載：[直接在瀏覽器使用網頁版](https://paytick.shyetech.com/app.html)**，也可以看即時示範、下載 Windows／Mac 雙擊版與離線安裝包，或在網頁上產生設定檔。
 
 ```
 ╭──────────────────────────────────────────────────────────────╮
@@ -65,7 +65,16 @@
 
 ### 1. 安裝
 
-選一種方式安裝：
+選一種方式使用：
+
+**0. 網頁版（不用安裝、不用下載）**
+
+打開 <https://paytick.shyetech.com/app.html>，用表單建立設定（或開啟你的 `config.toml`、或先用範例），就能看到跟程式版一樣的儀表板。
+
+- 計算在你的瀏覽器裡執行，用的是跟程式版**同一份 Python**（透過 [Pyodide](https://pyodide.org/)），所以勞健保扣除、時薪加班、請假、行事曆的結果完全一樣。
+- 設定、請假、簽到只存在這個瀏覽器（localStorage），不會上傳。要換電腦就按「匯出設定」，把 `config.toml` 帶走。
+- 第一次要下載約 14 MB 的計算引擎，之後從快取讀取，離線也能開，手機也能「加到主畫面」。
+- 目前有：即時薪水與倒數、戰利品、存錢目標、久坐提醒、請假、扣除明細、薪資單對帳。週／年檢視與迷你模式還只有程式版有；畫面文字目前只有中文。
 
 **A. 雙擊版（最簡單：不用裝 Python，也不需要網路）**
 
@@ -590,6 +599,21 @@ scripts/offline/pack.sh all              # Windows、macOS（Apple 晶片／Inte
 - 秒薪是顯示用換算值，不可作為加班費或勞動權益的計算依據。
 
 ---
+
+## 網頁版的運作
+
+網頁版（`site/app.html`）不是另外用 JavaScript 重寫一次，而是在瀏覽器裡執行同一份 Python：
+
+- `paytick/web.py` 是給瀏覽器用的介面（`WebApp`）：吃設定、請假、簽到的文字，每一格回傳一包 JSON 給網頁畫。它不依賴 typer，也不讀寫檔案。
+- `site/webapp.js` 只負責畫面；Python 由 [Pyodide](https://pyodide.org/)（WebAssembly 版的 Python）執行。
+- Pyodide 與 paytick 的 wheel 不放進 git：`scripts/site/fetch_pyodide.sh` 會下載到 `site/py/`，部署時由 `pages.yml` 執行。本機預覽：
+
+```bash
+scripts/site/fetch_pyodide.sh .venv/bin/python   # 產生 site/py/（約 14 MB，已被 .gitignore 排除）
+python3 -m http.server 8765 --directory site     # 然後開 http://localhost:8765/app.html
+```
+
+- 網址加上 `?at=2026-11-27T14:30:00+08:00` 可以指定「現在」的時間（示範與測試用），時間照常往前走。
 
 ## 開發
 

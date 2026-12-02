@@ -28,3 +28,6 @@ Thumbs.db
 
 # 網站部署時由 scripts/site/screenshots.py 從專案根目錄複製 / copied at deploy time
 site/config.example.toml
+
+# 網頁版執行環境（scripts/site/fetch_pyodide.sh 產生）
+site/py/
